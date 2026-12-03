@@ -144,9 +144,9 @@
     <h1>Suivi du projet — espace e-learning IDSR</h1>
     <p>Cette page dit exactement où en est le projet : ce qui a changé à chaque version, et ce qu'il est advenu de chaque remarque reçue. Une remarque qui n'y figure pas n'a pas été enregistrée : signalez-le, elle sera ajoutée.</p>
     <p class="etat">
-      <span>Version en ligne <b>v1.9</b></span>
-      <span>Mise à jour du <b>18 novembre 2026</b></span>
-      <span><b>57</b> remarques enregistrées</span>
+      <span>Version en ligne <b>v1.10</b></span>
+      <span>Mise à jour du <b>3 décembre 2026</b></span>
+      <span><b>58</b> remarques enregistrées</span>
     </p>
     <nav class="sommaire" aria-label="Sommaire">
       <a href="#changements">Ce qui a changé</a>
@@ -165,14 +165,15 @@
     <p class="intro">Les versions sont présentées de la plus récente à la plus ancienne. Chaque version indique les remarques qui y sont parties : cliquez sur une référence pour aller directement à la ligne correspondante du registre.</p>
 
     <div class="kpis">
-      <div class="kpi"><b>57</b><span>remarques enregistrées</span></div>
-      <div class="kpi"><b>55</b><span>traitées et en ligne</span></div>
+      <div class="kpi"><b>58</b><span>remarques enregistrées</span></div>
+      <div class="kpi"><b>56</b><span>traitées et en ligne</span></div>
       <div class="kpi"><b>0</b><span>partiellement traitées, en attente d'une pièce</span></div>
       <div class="kpi"><b>1</b><span>en attente d'arbitrage</span></div>
     </div>
 
     <div class="pastilles" id="pastilles-version" hidden>
         <button type="button" class="pastille actif" data-vue="tout">Tout l'historique</button>
+        <button type="button" class="pastille" data-vue="v1.10">v1.10</button>
         <button type="button" class="pastille" data-vue="v1.9">v1.9</button>
         <button type="button" class="pastille" data-vue="v1.8">v1.8</button>
         <button type="button" class="pastille" data-vue="v1.7">v1.7</button>
@@ -185,8 +186,15 @@
         <button type="button" class="pastille" data-vue="v1.0">v1.0</button>
     </div>
 
+    <section class="bloc-version" data-version="v1.10" id="version-v1.10">
+      <h3>v1.10 — 03/12/2026 <span class="tag t-publie">version en ligne</span></h3>
+      <p class="chapo-v">Dans le module 1, la formation initiale placée avant l'acte d'engagement et la nomination.</p>
+      <p>À la demande de la référente régionale, l'étape « Engagement &amp; formation » du module 1 suit l'ordre réel du parcours : la journée de formation initiale obligatoire précède la signature de l'acte d'engagement et l'arrêté préfectoral de nomination. Le jeu de remise en ordre, les cartes, l'encadré « À retenir » et les chiffres clés sont alignés sur cette séquence.</p>
+      <p class="refs"><span class="etiq">Demandes parties dans cette version</span> <a class="puce" href="#A04">A04</a></p>
+      <p class="etiquette">Étiquette de restauration : <code>v1.10-formation-avant-engagement</code></p>
+    </section>
     <section class="bloc-version" data-version="v1.9" id="version-v1.9">
-      <h3>v1.9 — 18/11/2026 <span class="tag t-publie">version en ligne</span></h3>
+      <h3>v1.9 — 18/11/2026</h3>
       <p class="chapo-v">Une attestation unique en fin de parcours, un lexique des sigles et une partie statistiques, après les premiers retours de la formation initiale.</p>
       <p>Les attestations de fin de module disparaissent au profit d'un module final, ouvert lorsque les modules 1 à 7 sont validés : un questionnaire des acquis de quatorze questions, deux par module, reprises des questions de contrôle déjà validées, puis la génération d'une attestation déclarative unique qui liste les sept modules, avec les mêmes règles qu'auparavant (document déclaratif, choix du département, envoi préparé vers la coordination, effacement du nom). Un onglet « Lexique des sigles » est présent sur toutes les pages du parcours, avec une recherche instantanée et une fiche PDF téléchargeable de 42 sigles. Une section « Statistiques de l'accidentalité » ouvre une carte cliquable des Hauts-de-France qui mène aux statistiques régionales et départementales, dont les pages sont en préparation. Correction associée : les badges « Terminé » de l'accueil s'appuyaient sur un nombre d'étapes erroné pour les modules 3, 4, 6, 7 et 8.</p>
       <p class="refs"><span class="etiq">Demandes parties dans cette version</span> <a class="puce" href="#M25">M25</a> <a class="puce" href="#M26">M26</a> <a class="puce" href="#M27">M27</a></p>
@@ -270,7 +278,7 @@
       </div>
       <div>
         <label for="f-version">Version</label>
-        <select id="f-version"><option value="">Toutes les versions</option><option value="v1.9">v1.9</option><option value="v1.8">v1.8</option><option value="v1.7">v1.7</option><option value="v1.6">v1.6</option><option value="v1.5">v1.5</option><option value="v1.4">v1.4</option><option value="v1.3">v1.3</option><option value="v1.2">v1.2</option><option value="v1.1">v1.1</option><option value="v1.0">v1.0</option></select>
+        <select id="f-version"><option value="">Toutes les versions</option><option value="v1.10">v1.10</option><option value="v1.9">v1.9</option><option value="v1.8">v1.8</option><option value="v1.7">v1.7</option><option value="v1.6">v1.6</option><option value="v1.5">v1.5</option><option value="v1.4">v1.4</option><option value="v1.3">v1.3</option><option value="v1.2">v1.2</option><option value="v1.1">v1.1</option><option value="v1.0">v1.0</option></select>
       </div>
       <div>
         <label for="f-texte">Rechercher</label>
@@ -805,6 +813,15 @@
         <td class="nowrap"><span class="tag t-publie">publiée</span></td>
         <td class="nowrap">v1.9</td>
       </tr>
+      <tr id="A04" data-statut="publiee" data-themes="m1" data-version="v1.10" data-rech="a04 adeline rubben module 1 · etre idsr sur le module 1, etape 4 « engagement &amp; formation » : placer la journee de formation obligatoire avant l&amp;#x27;arrete prefectoral et l&amp;#x27;engagement. le parcours du nouvel idsr suit desormais l&amp;#x27;ordre : candidature, formation initiale obligatoire d&amp;#x27;une journee, signature de l&amp;#x27;acte d&amp;#x27;engagement en prefecture, arrete prefectoral de nomination, puis ordre de mission et premieres actions. le jeu « remettez le parcours dans l&amp;#x27;ordre » attend cette nouvelle sequence. la carte « la formation » passe en tete de l&amp;#x27;etape et precise qu&amp;#x27;elle intervient avant l&amp;#x27;acte d&amp;#x27;engagement et la nomination ; la carte « l&amp;#x27;engagement » commence par « une fois la formation initiale suivie ». l&amp;#x27;encadre « a retenir » et les chiffres cles presentent la formation avant la nomination. publiee v1.10 module 1 · etre idsr">
+        <th scope="row"><a class="ancre" href="#A04" title="Lien direct vers A04">A04</a></th>
+        <td class="nowrap">01/12/2026</td>
+        <td class="dem">Adeline Rubben</td>
+        <td><p>Sur le module 1, étape 4 « Engagement &amp; formation » : placer la journée de formation obligatoire avant l'arrêté préfectoral et l'engagement.</p><p class="trait"><span class="etiq">Traitement</span> Le parcours du nouvel IDSR suit désormais l'ordre : candidature, formation initiale obligatoire d'une journée, signature de l'acte d'engagement en préfecture, arrêté préfectoral de nomination, puis ordre de mission et premières actions. Le jeu « Remettez le parcours dans l'ordre » attend cette nouvelle séquence. La carte « La formation » passe en tête de l'étape et précise qu'elle intervient avant l'acte d'engagement et la nomination ; la carte « L'engagement » commence par « Une fois la formation initiale suivie ». L'encadré « À retenir » et les chiffres clés présentent la formation avant la nomination.</p></td>
+        <td class="ou">Module 1 · Être IDSR</td>
+        <td class="nowrap"><span class="tag t-publie">publiée</span></td>
+        <td class="nowrap">v1.10</td>
+      </tr>
       </tbody>
     </table>
     </div>
@@ -834,7 +851,7 @@
     <pre class="canevas">Objet : [REGISTRE] remarques sur l&#x27;espace e-learning IDSR
 
 Nom, département :
-Version consultée : v1.9
+Version consultée : v1.10
 
 1. Module / page concernée :
    Étape ou titre de la carte :
