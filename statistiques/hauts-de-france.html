@@ -175,6 +175,29 @@
   .btn-retour{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;text-decoration:none;border-radius:999px;padding:.7rem 1.2rem;background:#000;color:#FECF41;}
   .btn-retour.clair{background:#fff;color:#000;border:2px solid #000;}
 </style>
+<style>
+  .src-bloc{display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:start;background:#fff;border:1px solid var(--bordure);border-top:8px solid var(--jaune);border-radius:var(--rayon);padding:1.5rem;margin:0 0 1.5rem;}
+  .src-bloc h3{margin:.1rem 0 .4rem;font-size:1.25rem;}
+  .src-meta{margin:0 0 .9rem;padding:0;list-style:none;font-size:.95rem;color:var(--gris);}
+  .src-meta li{margin:.15rem 0;}
+  .src-meta b{color:var(--noir);}
+  .src-bloc p{margin:0 0 1rem;color:var(--gris);}
+  .btn-src{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;text-decoration:none;border-radius:999px;padding:.7rem 1.2rem;background:#000;color:#FECF41;}
+  .btn-src:hover,.btn-src:focus-visible{background:#FECF41;color:#000;}
+  .qr{text-align:center;font-size:.78rem;color:var(--gris-2);width:150px;}
+  .qr svg{width:150px;height:150px;display:block;margin:0 auto .3rem;}
+  .reperes{background:var(--jaune-clair);border-left:6px solid var(--jaune);border-radius:var(--rayon);padding:1.2rem 1.4rem;margin:0 0 1.5rem;}
+  .reperes h3{margin:0 0 .5rem;font-size:1.1rem;}
+  .reperes ul{margin:0;padding-left:1.2rem;}
+  .reperes li{margin:.25rem 0;}
+  .verif{font-size:.85rem;color:var(--gris-2);margin:0 0 2rem;}
+  .stat-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:0 0 .6rem;}
+  .sc{background:var(--gris-clair);border-radius:var(--rayon);padding:1rem 1.1rem;}
+  .sc b{display:block;font-size:2rem;line-height:1.1;}
+  .sc span{font-size:.92rem;color:var(--gris);}
+  .src-note{font-size:.85rem;color:var(--gris-2);margin:0 0 2rem;}
+  @media (max-width:640px){.src-bloc{grid-template-columns:1fr;}.qr{margin:0 auto;}}
+</style>
 </head>
 <body data-zone="region">
   <a class="skip" href="#contenu">Aller au contenu principal</a>
@@ -188,16 +211,58 @@
   <section class="hero">
     <div class="wrap">
       <h1>Statistiques de l'accidentalité · <span class="surligne">Hauts-de-France</span></h1>
-      <p>Statistiques régionales de l'accidentalité routière.</p>
+      <p>Statistiques régionales de l'accidentalité routière : repères 2025 et accès direct aux publications de la DREAL.</p>
     </div>
   </section>
   <main id="contenu">
     <div class="wrap">
-      <!-- CONTENU STATISTIQUE A INTEGRER ICI (Hauts-de-France) -->
-      <div class="attente">
-        <h2>Page en préparation</h2>
-        <p>Les statistiques de la région seront publiées prochainement sur cette page.</p>
+      <!-- Statistiques régionales : sources officielles, liens vérifiés le 8 décembre 2026 -->
+      <h2 class="section-titre">La région Hauts-de-France en 2025</h2>
+      <p class="section-intro">Quatre repères régionaux issus des données définitives 2025.</p>
+      <div class="stat-cards">
+        <div class="sc"><b>255</b><span>personnes tuées dans la région, soit 32 de plus qu'en 2024</span></div>
+        <div class="sc"><b>43</b><span>tués par million d'habitants, contre 48 en moyenne en métropole</span></div>
+        <div class="sc"><b>53 %</b><span>des tués de la région le sont dans les communes rurales, qui ne rassemblent que 29 % de la population</span></div>
+        <div class="sc"><b>143</b><span>tués hors agglomération, contre 90 en agglomération et 22 sur autoroute</span></div>
       </div>
+      <p class="src-note">Source : ONISR, <em>L'accidentalité routière en France, principaux résultats 2025</em>, atlas territorial, données définitives, mai 2026. Population : Insee, estimation au 1<sup>er</sup> janvier 2026. Les tués par million d'habitants sont une moyenne 2021-2025.</p>
+      <h2 class="section-titre">Les publications de la DREAL Hauts-de-France</h2>
+      <p class="section-intro">Bilans et études de l'observatoire régional, publiés par la direction régionale de l'environnement, de l'aménagement et du logement.</p>
+      <article class="src-bloc">
+        <div>
+          <h3>Bilan 2025 de l'accidentalité en région Hauts-de-France</h3>
+          <ul class="src-meta">
+            <li><b>Éditeur :</b> DREAL Hauts-de-France</li>
+            <li><b>Rythme de publication :</b> Annuel</li>
+            <li><b>État au 8 décembre 2026 :</b> Bilan 2025 publié le 12/10/2026.</li>
+          </ul>
+          <p>Le bilan régional de l'accidentalité routière 2025, téléchargeable en PDF.</p>
+          <a class="btn-src" href="https://www.hauts-de-france.developpement-durable.gouv.fr/bilan-2025-de-l-accidentalite-en-region-hauts-de-a28802.html" target="_blank" rel="noopener">Consulter le bilan 2025 ↗<span class="sr"> (nouvelle fenêtre, site officiel)</span></a>
+        </div>
+        <div class="qr"> <svg role="img" aria-label="QR code vers la page officielle" width="188" height="188" viewBox="0 0 188 188" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h47v47h-47z"/><path class="qrline" stroke="#000" d="M1 1.5h7m4 0h1m3 0h2m2 0h1m2 0h1m2 0h1m1 0h5m1 0h1m2 0h1m1 0h7m-45 1h1m5 0h1m2 0h4m2 0h3m2 0h7m1 0h2m5 0h1m2 0h1m5 0h1m-45 1h1m1 0h3m1 0h1m1 0h1m2 0h6m6 0h2m2 0h2m1 0h1m1 0h2m1 0h1m2 0h1m1 0h3m1 0h1m-45 1h1m1 0h3m1 0h1m1 0h2m2 0h4m2 0h1m1 0h3m1 0h1m10 0h2m1 0h1m1 0h3m1 0h1m-45 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h3m3 0h6m2 0h5m2 0h3m1 0h1m1 0h3m1 0h1m-45 1h1m5 0h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m3 0h3m1 0h1m2 0h1m6 0h1m5 0h1m-45 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-37 1h1m2 0h1m3 0h1m1 0h2m1 0h1m3 0h2m1 0h2m1 0h1m1 0h1m2 0h2m-37 1h1m1 0h5m5 0h4m2 0h8m3 0h1m1 0h1m2 0h1m3 0h5m-42 1h2m1 0h2m1 0h2m2 0h10m6 0h1m1 0h3m3 0h2m3 0h5m-45 1h5m1 0h1m2 0h1m1 0h1m2 0h1m2 0h2m2 0h1m1 0h2m1 0h1m7 0h1m1 0h4m1 0h3m-40 1h1m2 0h1m1 0h1m3 0h1m2 0h1m1 0h3m3 0h2m2 0h2m1 0h2m1 0h3m2 0h4m-41 1h1m2 0h2m3 0h1m1 0h2m1 0h4m1 0h8m1 0h3m1 0h2m4 0h1m4 0h1m-45 1h1m1 0h2m1 0h1m1 0h1m1 0h4m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1m1 0h3m3 0h3m1 0h3m2 0h1m-45 1h2m1 0h5m2 0h1m1 0h1m7 0h1m2 0h2m1 0h3m2 0h1m2 0h3m1 0h1m1 0h1m2 0h1m-44 1h1m1 0h3m2 0h2m1 0h1m1 0h1m3 0h4m3 0h3m1 0h4m1 0h1m2 0h2m3 0h1m1 0h2m-44 1h1m4 0h3m1 0h3m4 0h4m1 0h2m6 0h3m3 0h1m2 0h2m3 0h1m-43 1h3m1 0h1m2 0h1m2 0h1m1 0h4m2 0h1m2 0h1m2 0h1m3 0h2m2 0h1m1 0h2m2 0h1m1 0h2m1 0h1m-45 1h1m1 0h1m1 0h8m3 0h3m2 0h3m1 0h1m1 0h1m2 0h1m2 0h4m1 0h3m1 0h1m1 0h1m-42 1h1m6 0h1m3 0h2m1 0h4m7 0h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h4m-43 1h2m1 0h6m4 0h1m1 0h9m1 0h2m1 0h3m1 0h1m1 0h6m-40 1h4m3 0h2m2 0h2m3 0h1m1 0h2m3 0h1m4 0h2m4 0h2m3 0h3m1 0h1m-45 1h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h6m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m4 0h1m2 0h3m1 0h1m1 0h1m1 0h2m-44 1h1m2 0h2m3 0h2m1 0h2m3 0h1m2 0h2m3 0h5m1 0h1m1 0h1m3 0h1m3 0h3m1 0h1m-44 1h1m1 0h8m1 0h1m1 0h2m1 0h1m2 0h6m3 0h1m1 0h1m2 0h8m1 0h1m-44 1h4m1 0h1m2 0h5m1 0h2m2 0h2m1 0h5m3 0h3m4 0h2m3 0h1m2 0h1m-45 1h1m3 0h5m2 0h5m4 0h1m5 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h1m2 0h2m-44 1h1m1 0h1m2 0h1m1 0h1m2 0h2m2 0h3m1 0h1m1 0h7m1 0h1m1 0h3m2 0h1m2 0h2m1 0h2m1 0h1m-44 1h1m2 0h1m1 0h1m4 0h2m2 0h1m1 0h2m6 0h3m1 0h3m1 0h1m4 0h1m1 0h1m2 0h1m-44 1h3m1 0h2m4 0h1m1 0h4m1 0h2m3 0h1m1 0h2m1 0h1m2 0h1m2 0h1m4 0h1m2 0h1m2 0h1m-42 1h4m1 0h2m2 0h1m3 0h1m6 0h1m1 0h5m1 0h1m1 0h4m2 0h1m1 0h3m-42 1h4m3 0h1m2 0h1m1 0h3m1 0h1m4 0h2m2 0h4m1 0h1m1 0h2m2 0h2m2 0h1m1 0h1m-43 1h1m2 0h6m1 0h2m1 0h3m3 0h1m2 0h2m4 0h2m5 0h1m1 0h3m-41 1h4m5 0h2m2 0h1m1 0h1m1 0h5m2 0h1m1 0h1m1 0h2m1 0h1m4 0h1m6 0h1m-41 1h1m1 0h1m4 0h4m5 0h1m1 0h1m3 0h1m2 0h1m1 0h7m2 0h4m-43 1h4m2 0h2m1 0h2m2 0h4m2 0h2m1 0h6m1 0h1m1 0h2m1 0h2m1 0h1m1 0h3m-43 1h1m2 0h2m1 0h1m1 0h3m5 0h1m1 0h7m1 0h1m4 0h1m2 0h1m1 0h5m2 0h2m-37 1h2m1 0h1m2 0h1m2 0h2m1 0h1m3 0h2m1 0h1m1 0h3m1 0h1m1 0h2m3 0h5m-45 1h7m2 0h1m1 0h3m2 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h6m1 0h1m1 0h1m1 0h2m-44 1h1m5 0h1m1 0h5m3 0h1m1 0h1m1 0h1m3 0h2m1 0h2m3 0h1m2 0h2m3 0h4m-44 1h1m1 0h3m1 0h1m1 0h2m2 0h2m3 0h1m2 0h5m1 0h2m1 0h2m3 0h8m1 0h1m-44 1h1m1 0h3m1 0h1m1 0h2m4 0h1m2 0h2m1 0h2m2 0h2m2 0h3m2 0h1m3 0h1m2 0h2m1 0h2m-45 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m1 0h1m3 0h1m1 0h1m1 0h3m3 0h7m1 0h1m1 0h1m1 0h1m-44 1h1m5 0h1m2 0h2m2 0h3m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h4m-43 1h7m1 0h2m9 0h1m2 0h4m1 0h1m3 0h1m6 0h2m1 0h1m1 0h1"/></g></svg>à scanner pour une projection en salle</div>
+      </article>
+      <article class="src-bloc">
+        <div>
+          <h3>Connaissance et statistique de l'accidentologie</h3>
+          <ul class="src-meta">
+            <li><b>Éditeur :</b> DREAL Hauts-de-France</li>
+            <li><b>Rythme de publication :</b> Selon les publications</li>
+            <li><b>État au 8 décembre 2026 :</b> Rubrique régionale de référence.</li>
+          </ul>
+          <p>L'ensemble des bilans, études et données de l'observatoire régional de sécurité routière.</p>
+          <a class="btn-src" href="https://www.hauts-de-france.developpement-durable.gouv.fr/connaissance-et-statistique-de-l-accidentologie-r4556.html" target="_blank" rel="noopener">Ouvrir la rubrique de la DREAL ↗<span class="sr"> (nouvelle fenêtre, site officiel)</span></a>
+        </div>
+        <div class="qr"> <svg role="img" aria-label="QR code vers la page officielle" width="188" height="188" viewBox="0 0 188 188" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h47v47h-47z"/><path class="qrline" stroke="#000" d="M1 1.5h7m3 0h1m3 0h2m3 0h3m3 0h2m1 0h5m3 0h1m1 0h7m-45 1h1m5 0h1m3 0h2m1 0h1m2 0h1m1 0h4m4 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m5 0h1m-45 1h1m1 0h3m1 0h1m3 0h2m3 0h4m2 0h2m1 0h3m2 0h4m2 0h1m2 0h1m1 0h3m1 0h1m-45 1h1m1 0h3m1 0h1m9 0h2m1 0h5m1 0h2m2 0h2m4 0h2m1 0h1m1 0h3m1 0h1m-45 1h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m3 0h5m1 0h1m1 0h3m1 0h5m1 0h1m1 0h3m1 0h1m-45 1h1m5 0h1m1 0h2m3 0h4m2 0h2m3 0h2m2 0h1m1 0h1m2 0h1m4 0h1m5 0h1m-45 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-35 1h3m2 0h1m4 0h1m3 0h2m1 0h1m3 0h2m1 0h1m1 0h1m-37 1h1m2 0h1m1 0h2m1 0h3m2 0h1m1 0h1m1 0h9m1 0h5m1 0h1m1 0h1m1 0h1m1 0h1m-40 1h4m4 0h1m3 0h4m4 0h1m1 0h2m1 0h1m1 0h1m4 0h1m2 0h1m1 0h1m2 0h1m3 0h1m-41 1h3m4 0h1m5 0h5m2 0h2m1 0h1m3 0h6m4 0h2m1 0h1m-45 1h1m1 0h1m1 0h1m3 0h4m3 0h2m9 0h3m5 0h2m1 0h5m1 0h2m-45 1h2m2 0h4m1 0h1m1 0h2m3 0h3m4 0h1m1 0h1m2 0h1m2 0h2m5 0h3m-40 1h1m2 0h2m1 0h1m1 0h2m3 0h1m1 0h10m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m2 0h2m2 0h1m-45 1h3m1 0h3m1 0h1m1 0h3m1 0h3m3 0h1m1 0h3m1 0h3m2 0h1m1 0h1m2 0h1m1 0h3m1 0h2m-43 1h1m1 0h1m1 0h1m3 0h3m1 0h1m4 0h1m2 0h1m3 0h2m1 0h1m2 0h2m1 0h1m2 0h1m1 0h2m3 0h1m-45 1h5m1 0h2m2 0h1m1 0h2m3 0h2m1 0h1m2 0h2m1 0h2m1 0h2m1 0h2m1 0h1m2 0h2m3 0h2m-45 1h1m1 0h1m1 0h2m3 0h3m1 0h4m1 0h1m3 0h1m1 0h1m1 0h1m1 0h2m1 0h2m2 0h1m2 0h1m1 0h1m2 0h1m-43 1h2m3 0h1m4 0h1m1 0h1m3 0h1m6 0h2m2 0h2m5 0h1m4 0h2m1 0h2m-44 1h1m1 0h1m3 0h2m1 0h2m1 0h1m5 0h1m2 0h3m1 0h2m1 0h1m2 0h1m3 0h3m5 0h1m-45 1h1m1 0h7m1 0h1m2 0h1m2 0h1m1 0h7m3 0h1m1 0h1m2 0h1m1 0h7m1 0h2m-41 1h1m3 0h1m1 0h3m1 0h1m1 0h3m1 0h1m3 0h1m11 0h1m3 0h1m2 0h2m-45 1h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m3 0h1m2 0h1m1 0h1m1 0h1m2 0h1m4 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m-41 1h1m3 0h3m2 0h2m1 0h1m1 0h1m1 0h1m3 0h1m2 0h2m7 0h1m3 0h2m1 0h1m-42 1h7m2 0h4m2 0h1m2 0h14m1 0h7m1 0h2m-45 1h3m1 0h1m2 0h1m2 0h4m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m2 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m-44 1h1m1 0h1m1 0h2m4 0h2m3 0h3m1 0h4m2 0h2m3 0h3m2 0h2m2 0h4m-43 1h1m3 0h1m2 0h5m1 0h3m2 0h4m3 0h1m1 0h1m3 0h1m3 0h1m1 0h2m3 0h1m-43 1h1m1 0h1m1 0h5m6 0h2m1 0h1m1 0h1m8 0h1m1 0h1m4 0h1m1 0h2m3 0h1m-38 1h5m3 0h2m1 0h3m1 0h1m3 0h1m4 0h3m1 0h1m1 0h1m4 0h2m-42 1h1m1 0h5m1 0h1m7 0h1m2 0h2m2 0h1m1 0h3m1 0h2m3 0h1m1 0h1m1 0h5m-44 1h3m3 0h3m1 0h1m4 0h3m2 0h2m9 0h1m1 0h1m1 0h1m1 0h3m2 0h1m-43 1h1m1 0h4m3 0h1m1 0h2m2 0h1m1 0h1m2 0h2m1 0h2m1 0h5m1 0h3m1 0h1m-38 1h1m2 0h3m1 0h2m1 0h2m4 0h1m4 0h2m1 0h1m6 0h2m2 0h2m4 0h4m-41 1h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m1 0h2m5 0h2m3 0h4m1 0h1m2 0h2m1 0h1m-44 1h4m4 0h1m2 0h2m2 0h1m2 0h1m1 0h3m2 0h3m2 0h1m3 0h1m1 0h1m3 0h1m1 0h1m-44 1h1m2 0h2m1 0h10m4 0h5m1 0h3m2 0h3m2 0h5m2 0h1m-36 1h2m5 0h1m1 0h1m2 0h1m3 0h2m1 0h2m2 0h1m2 0h1m1 0h1m3 0h1m2 0h2m-45 1h7m4 0h1m3 0h2m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m2 0h1m3 0h1m1 0h1m1 0h4m-44 1h1m5 0h1m1 0h2m1 0h2m1 0h3m2 0h2m3 0h1m2 0h2m2 0h2m3 0h1m3 0h1m-41 1h1m1 0h3m1 0h1m2 0h4m1 0h4m1 0h7m4 0h12m2 0h1m-45 1h1m1 0h3m1 0h1m1 0h2m3 0h1m5 0h1m2 0h2m2 0h1m1 0h2m1 0h3m2 0h1m3 0h3m-43 1h1m1 0h3m1 0h1m3 0h1m1 0h1m3 0h2m2 0h1m1 0h4m2 0h1m2 0h2m2 0h2m2 0h3m1 0h2m-45 1h1m5 0h1m5 0h2m1 0h1m2 0h1m1 0h3m1 0h2m6 0h1m2 0h1m1 0h1m-38 1h7m1 0h1m1 0h1m2 0h1m1 0h2m1 0h2m1 0h1m2 0h2m2 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1"/></g></svg>à scanner pour une projection en salle</div>
+      </article>
+      <aside class="reperes">
+        <h3>Repères pour l'usage en intervention</h3>
+        <ul>
+          <li>Deux ou trois chiffres du territoire au plus, toujours accompagnés de leur période et de leur source.</li>
+          <li>Données mensuelles provisoires jusqu'à la publication du bilan annuel : mention « au mois de… » recommandée.</li>
+          <li>Comparaison avec la même période de l'année précédente plutôt qu'avec le mois précédent, trop variable.</li>
+        </ul>
+      </aside>
+      <p class="verif">Liens vérifiés le 8 décembre 2026. Statistiques de chaque département : <a href="../statistiques.html">carte des statistiques</a>.</p>
       <div class="actions">
         <a class="btn-retour clair" href="../statistiques.html">← Retour à la carte</a>
         

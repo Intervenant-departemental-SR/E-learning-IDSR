@@ -175,6 +175,29 @@
   .btn-retour{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;text-decoration:none;border-radius:999px;padding:.7rem 1.2rem;background:#000;color:#FECF41;}
   .btn-retour.clair{background:#fff;color:#000;border:2px solid #000;}
 </style>
+<style>
+  .src-bloc{display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:start;background:#fff;border:1px solid var(--bordure);border-top:8px solid var(--jaune);border-radius:var(--rayon);padding:1.5rem;margin:0 0 1.5rem;}
+  .src-bloc h3{margin:.1rem 0 .4rem;font-size:1.25rem;}
+  .src-meta{margin:0 0 .9rem;padding:0;list-style:none;font-size:.95rem;color:var(--gris);}
+  .src-meta li{margin:.15rem 0;}
+  .src-meta b{color:var(--noir);}
+  .src-bloc p{margin:0 0 1rem;color:var(--gris);}
+  .btn-src{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;text-decoration:none;border-radius:999px;padding:.7rem 1.2rem;background:#000;color:#FECF41;}
+  .btn-src:hover,.btn-src:focus-visible{background:#FECF41;color:#000;}
+  .qr{text-align:center;font-size:.78rem;color:var(--gris-2);width:150px;}
+  .qr svg{width:150px;height:150px;display:block;margin:0 auto .3rem;}
+  .reperes{background:var(--jaune-clair);border-left:6px solid var(--jaune);border-radius:var(--rayon);padding:1.2rem 1.4rem;margin:0 0 1.5rem;}
+  .reperes h3{margin:0 0 .5rem;font-size:1.1rem;}
+  .reperes ul{margin:0;padding-left:1.2rem;}
+  .reperes li{margin:.25rem 0;}
+  .verif{font-size:.85rem;color:var(--gris-2);margin:0 0 2rem;}
+  .stat-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:0 0 .6rem;}
+  .sc{background:var(--gris-clair);border-radius:var(--rayon);padding:1rem 1.1rem;}
+  .sc b{display:block;font-size:2rem;line-height:1.1;}
+  .sc span{font-size:.92rem;color:var(--gris);}
+  .src-note{font-size:.85rem;color:var(--gris-2);margin:0 0 2rem;}
+  @media (max-width:640px){.src-bloc{grid-template-columns:1fr;}.qr{margin:0 auto;}}
+</style>
 </head>
 <body data-zone="62">
   <a class="skip" href="#contenu">Aller au contenu principal</a>
@@ -188,16 +211,36 @@
   <section class="hero">
     <div class="wrap">
       <h1>Statistiques de l'accidentalité · <span class="surligne">Pas-de-Calais (62)</span></h1>
-      <p>Statistiques départementales de l'accidentalité routière.</p>
+      <p>Statistiques départementales de l'accidentalité routière : accès direct aux publications officielles, mises à jour par les services de l'État.</p>
     </div>
   </section>
   <main id="contenu">
     <div class="wrap">
-      <!-- CONTENU STATISTIQUE A INTEGRER ICI (Pas-de-Calais (62)) -->
-      <div class="attente">
-        <h2>Page en préparation</h2>
-        <p>Les statistiques du département seront publiées prochainement sur cette page.</p>
-      </div>
+      <!-- Statistiques pas-de-calais : sources officielles, liens vérifiés le 8 décembre 2026 -->
+      <h2 class="section-titre">Les données officielles du Pas-de-Calais</h2>
+      <p class="section-intro">Publication de la préfecture, consultable en permanence : chaque nouvelle mise en ligne est accessible depuis ce lien, sans attendre une mise à jour de l'e-learning.</p>
+      <article class="src-bloc">
+        <div>
+          <h3>Baromètres mensuels 2026</h3>
+          <ul class="src-meta">
+            <li><b>Éditeur :</b> Préfecture du Pas-de-Calais</li>
+            <li><b>Rythme de publication :</b> Mensuel</li>
+            <li><b>État au 8 décembre 2026 :</b> Dernier baromètre publié : septembre 2026, mis en ligne le 09/10/2026.</li>
+          </ul>
+          <p>Un baromètre de l'accidentalité en PDF chaque mois ; les années 2019 à 2025 restent consultables sur la page parente.</p>
+          <a class="btn-src" href="https://www.pas-de-calais.gouv.fr/actions-de-letat/securite-prevention-de-la-delinquance-et-securite-routiere/securite-routiere/accidentalite/barometres-mensuels/barometres-mensuels-2026" target="_blank" rel="noopener">Consulter les baromètres 2026 ↗<span class="sr"> (nouvelle fenêtre, site officiel)</span></a>
+        </div>
+        <div class="qr"> <svg role="img" aria-label="QR code vers la page officielle" width="236" height="236" viewBox="0 0 236 236" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h59v59h-59z"/><path class="qrline" stroke="#000" d="M1 1.5h7m1 0h3m1 0h1m1 0h1m2 0h5m2 0h1m1 0h3m1 0h2m2 0h1m2 0h2m1 0h1m1 0h1m1 0h4m2 0h7m-57 1h1m5 0h1m1 0h2m1 0h3m2 0h1m1 0h2m1 0h1m3 0h1m1 0h1m6 0h1m1 0h1m1 0h1m2 0h1m1 0h1m3 0h1m2 0h1m5 0h1m-57 1h1m1 0h3m1 0h1m1 0h1m5 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m5 0h1m3 0h2m1 0h4m2 0h1m1 0h3m1 0h1m-57 1h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h3m3 0h3m1 0h1m1 0h5m1 0h5m1 0h7m1 0h1m2 0h1m1 0h3m1 0h1m-57 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m5 0h3m1 0h1m1 0h1m1 0h5m5 0h3m2 0h4m2 0h1m2 0h1m1 0h3m1 0h1m-57 1h1m5 0h1m3 0h1m1 0h1m2 0h1m1 0h2m2 0h1m2 0h3m3 0h3m2 0h1m2 0h4m3 0h2m3 0h1m5 0h1m-57 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-46 1h3m2 0h2m2 0h1m1 0h1m1 0h1m1 0h1m3 0h2m6 0h1m1 0h1m1 0h1m2 0h1m1 0h1m-48 1h1m2 0h8m1 0h1m1 0h3m2 0h1m3 0h1m2 0h5m3 0h1m1 0h1m3 0h1m2 0h1m5 0h1m2 0h1m1 0h3m-56 1h1m1 0h3m1 0h2m3 0h1m1 0h1m1 0h5m1 0h3m1 0h7m1 0h2m1 0h2m1 0h3m2 0h6m1 0h2m-54 1h3m3 0h2m1 0h1m1 0h2m2 0h3m1 0h3m1 0h1m1 0h3m1 0h1m1 0h2m2 0h3m3 0h1m2 0h1m1 0h1m1 0h1m4 0h1m1 0h2m-57 1h2m1 0h2m3 0h1m1 0h3m3 0h2m2 0h3m2 0h1m2 0h1m1 0h4m1 0h2m1 0h1m3 0h1m1 0h1m1 0h6m2 0h1m-55 1h1m3 0h4m4 0h1m2 0h1m1 0h2m2 0h2m1 0h1m4 0h2m1 0h2m4 0h1m1 0h2m2 0h1m2 0h1m1 0h1m2 0h2m2 0h1m-57 1h4m3 0h2m1 0h1m1 0h2m1 0h4m1 0h2m2 0h3m1 0h3m1 0h2m4 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h2m2 0h2m-56 1h1m3 0h4m1 0h1m1 0h1m2 0h3m1 0h2m2 0h3m6 0h3m1 0h1m1 0h4m1 0h1m1 0h2m1 0h2m1 0h1m1 0h3m-55 1h3m1 0h1m3 0h1m4 0h8m1 0h1m1 0h1m1 0h1m2 0h1m3 0h1m3 0h2m3 0h1m3 0h3m1 0h2m1 0h2m-53 1h2m1 0h6m2 0h2m3 0h1m1 0h3m2 0h2m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m4 0h2m1 0h1m2 0h1m3 0h1m-54 1h1m2 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h2m5 0h1m5 0h2m1 0h2m1 0h2m1 0h4m2 0h2m1 0h1m2 0h6m-57 1h5m1 0h4m2 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h2m3 0h2m7 0h1m2 0h1m7 0h1m3 0h1m-57 1h1m1 0h3m3 0h4m2 0h1m1 0h1m2 0h2m2 0h2m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m5 0h3m1 0h3m2 0h3m1 0h1m1 0h1m-54 1h4m1 0h1m2 0h2m2 0h1m1 0h3m2 0h2m2 0h1m1 0h4m2 0h5m3 0h1m2 0h3m1 0h1m2 0h1m-53 1h3m8 0h2m1 0h3m1 0h2m2 0h5m3 0h1m2 0h3m1 0h1m3 0h2m2 0h6m1 0h1m-53 1h1m1 0h1m1 0h3m1 0h2m3 0h2m2 0h1m4 0h1m1 0h4m2 0h5m3 0h1m1 0h2m2 0h3m4 0h1m1 0h4m-56 1h1m3 0h1m4 0h1m1 0h1m1 0h1m2 0h1m2 0h1m3 0h2m4 0h2m1 0h3m8 0h1m1 0h1m2 0h1m4 0h3m-57 1h2m1 0h6m1 0h1m1 0h3m2 0h2m1 0h1m4 0h1m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m-53 1h2m1 0h1m5 0h3m1 0h3m1 0h3m1 0h4m1 0h2m1 0h2m1 0h2m2 0h1m1 0h2m1 0h4m2 0h5m1 0h3m-55 1h1m1 0h6m2 0h1m1 0h1m3 0h4m4 0h7m1 0h1m1 0h4m2 0h1m1 0h1m1 0h1m1 0h8m-55 1h5m3 0h1m2 0h2m1 0h2m1 0h1m1 0h1m2 0h2m1 0h2m3 0h1m2 0h1m1 0h1m1 0h3m2 0h2m1 0h2m1 0h1m3 0h1m1 0h3m-56 1h2m1 0h1m1 0h1m1 0h1m1 0h2m3 0h1m2 0h3m2 0h1m2 0h1m1 0h1m1 0h5m1 0h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m-57 1h2m2 0h1m3 0h3m5 0h2m2 0h1m3 0h3m3 0h2m1 0h1m2 0h2m1 0h2m1 0h1m2 0h4m3 0h3m1 0h1m-57 1h1m1 0h10m1 0h3m1 0h3m2 0h1m3 0h5m1 0h4m1 0h1m2 0h1m2 0h2m2 0h6m3 0h1m-53 1h1m4 0h1m1 0h2m3 0h3m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m-55 1h2m1 0h3m2 0h1m1 0h1m5 0h1m5 0h1m2 0h1m1 0h1m6 0h1m3 0h1m1 0h2m2 0h1m1 0h1m2 0h1m4 0h1m-56 1h1m3 0h1m1 0h2m5 0h1m1 0h1m1 0h3m2 0h1m2 0h3m1 0h1m2 0h6m1 0h1m1 0h5m2 0h4m1 0h2m-55 1h1m4 0h7m1 0h1m1 0h1m1 0h4m1 0h1m1 0h1m2 0h1m1 0h1m1 0h6m1 0h1m1 0h10m-51 1h2m5 0h4m4 0h1m2 0h2m2 0h1m2 0h1m1 0h1m1 0h1m2 0h2m1 0h1m7 0h4m3 0h1m3 0h1m-55 1h3m2 0h3m1 0h1m1 0h2m1 0h1m6 0h1m1 0h1m4 0h1m1 0h1m1 0h2m1 0h3m1 0h2m1 0h1m1 0h1m1 0h2m1 0h3m1 0h1m1 0h2m-54 1h1m4 0h1m1 0h2m5 0h2m2 0h1m1 0h2m1 0h1m2 0h4m2 0h1m2 0h2m1 0h2m1 0h2m1 0h2m2 0h1m1 0h1m1 0h1m-56 1h5m1 0h2m1 0h2m1 0h3m2 0h1m1 0h1m3 0h4m1 0h1m1 0h1m2 0h1m2 0h3m1 0h1m2 0h2m3 0h1m3 0h3m-52 1h2m4 0h2m2 0h1m1 0h1m2 0h3m1 0h2m2 0h1m1 0h1m2 0h1m2 0h1m3 0h6m3 0h3m1 0h1m1 0h2m-55 1h2m2 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h3m2 0h3m3 0h6m1 0h6m2 0h3m2 0h2m2 0h3m2 0h1m-57 1h2m5 0h2m1 0h1m1 0h3m2 0h1m1 0h1m1 0h1m2 0h1m2 0h2m2 0h1m1 0h2m1 0h1m2 0h5m1 0h3m2 0h3m1 0h1m1 0h1m-55 1h1m2 0h3m4 0h2m3 0h1m1 0h1m4 0h1m4 0h2m1 0h1m3 0h1m1 0h4m2 0h1m2 0h10m-54 1h3m1 0h3m1 0h1m1 0h1m3 0h5m4 0h3m2 0h5m4 0h1m1 0h1m2 0h5m1 0h4m1 0h1m-56 1h3m2 0h1m2 0h1m2 0h1m1 0h1m1 0h1m2 0h2m4 0h2m2 0h1m2 0h2m1 0h3m2 0h1m5 0h1m2 0h1m3 0h1m-54 1h2m2 0h2m1 0h3m2 0h2m1 0h1m2 0h1m4 0h2m1 0h3m4 0h2m2 0h3m1 0h2m3 0h2m1 0h5m-54 1h1m1 0h1m2 0h2m2 0h1m2 0h3m4 0h1m4 0h2m5 0h1m2 0h1m5 0h2m1 0h1m2 0h1m1 0h4m2 0h3m-57 1h5m2 0h1m2 0h1m1 0h1m1 0h4m1 0h1m3 0h1m3 0h1m1 0h4m1 0h2m1 0h1m1 0h1m1 0h6m2 0h4m1 0h2m-50 1h1m1 0h4m2 0h1m1 0h1m2 0h1m1 0h3m2 0h5m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m2 0h7m2 0h1m-49 1h1m1 0h1m3 0h3m1 0h3m2 0h4m3 0h1m4 0h2m1 0h6m3 0h2m3 0h4m-56 1h7m1 0h2m4 0h2m3 0h8m1 0h1m1 0h2m2 0h1m1 0h3m4 0h1m1 0h1m2 0h1m1 0h1m1 0h4m-56 1h1m5 0h1m1 0h2m1 0h3m1 0h2m1 0h1m1 0h2m4 0h1m3 0h2m1 0h1m2 0h1m1 0h2m1 0h1m4 0h3m3 0h1m1 0h2m-56 1h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h4m2 0h2m1 0h9m1 0h1m6 0h1m1 0h2m1 0h8m2 0h1m-57 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m9 0h2m1 0h1m2 0h3m1 0h3m1 0h1m1 0h2m4 0h2m2 0h2m2 0h2m-55 1h1m1 0h3m1 0h1m5 0h2m1 0h2m2 0h2m3 0h1m2 0h3m2 0h1m4 0h1m3 0h2m1 0h1m3 0h1m1 0h1m1 0h1m2 0h2m-57 1h1m5 0h1m5 0h1m2 0h4m5 0h1m2 0h1m2 0h2m1 0h3m2 0h1m1 0h4m6 0h2m1 0h4m-57 1h7m1 0h4m3 0h2m1 0h1m3 0h1m4 0h2m5 0h3m3 0h1m1 0h1m2 0h1m1 0h1m2 0h1"/></g></svg>à scanner pour une projection en salle</div>
+      </article>
+      <aside class="reperes">
+        <h3>Repères pour l'usage en intervention</h3>
+        <ul>
+          <li>Deux ou trois chiffres du territoire au plus, toujours accompagnés de leur période et de leur source.</li>
+          <li>Données mensuelles provisoires jusqu'à la publication du bilan annuel : mention « au mois de… » recommandée.</li>
+          <li>Comparaison avec la même période de l'année précédente plutôt qu'avec le mois précédent, trop variable.</li>
+        </ul>
+      </aside>
+      <p class="verif">Lien vérifié le 8 décembre 2026. Adresse modifiée ou page introuvable : <a href="mailto:mickael@destination-prevention.fr?subject=%5BREGISTRE%5D%20Statistiques%20%E2%80%94%20lien%20%C3%A0%20mettre%20%C3%A0%20jour">signaler le lien</a>.</p>
       <div class="actions">
         <a class="btn-retour clair" href="../statistiques.html">← Retour à la carte</a>
         <a class="btn-retour" href="hauts-de-france.html">Statistiques régionales →</a>
