@@ -51,6 +51,7 @@ header.site{background:#fff;border-bottom:5px solid var(--jaune);position:relati
 .etapes a.faite::before{background:var(--jaune);}
 .etapes a.ici::before{background:linear-gradient(90deg,var(--jaune) 45%,#fff 45%);box-shadow:0 0 22px rgba(255,209,63,.55);}
 .etapes a.ici .num{color:var(--jaune);}
+@media (max-width:360px){.etapes ol{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
 @media (max-width:900px){.etapes ol{grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem .8rem;}.etapes .nom{font-size:.84rem;}.etapes .min{display:none;}}
 .avancement{font-weight:700;margin:.6rem 0 0!important;font-size:1.05rem!important;}
 .parcours-intro{padding:3rem 0 1rem;}
