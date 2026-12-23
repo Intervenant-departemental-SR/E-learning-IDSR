@@ -293,6 +293,7 @@
       scroll-behavior:auto!important;}
   }
 </style>
+<link rel="stylesheet" href="assets/v2/socle.css" />
 </head>
 <body data-module="m2">
 <a class="skip" href="#contenu">Aller au contenu principal</a>
@@ -424,7 +425,7 @@
         </div>
 
         <div class="verrou" data-quiz="1">
-          <span class="v-tag">🔒 Question 1</span>
+          <span class="v-tag">Question 1</span>
           <p class="q">Quelle structure recueille, analyse et diffuse les données nationales d'accidentalité ?</p>
           <div class="opts">
             <button class="opt" data-ok="0"><span class="mark"></span> La DREAL</button>
@@ -436,7 +437,7 @@
         </div>
 
         <div class="verrou" data-quiz="1b">
-          <span class="v-tag">🔒 Question 2</span>
+          <span class="v-tag">Question 2</span>
           <p class="q">Un participant vous demande où en est la « réserve de sécurité routière » dont il a entendu parler. Que répondez-vous ?</p>
           <div class="opts">
             <button class="opt" data-ok="0"><span class="mark"></span> Elle a remplacé les IDSR, il faut désormais s'y inscrire</button>
@@ -493,7 +494,7 @@
         </div>
 
         <div class="verrou" data-quiz="2">
-          <span class="v-tag">🔒 Question de déverrouillage</span>
+          <span class="v-tag">Question de déverrouillage</span>
           <p class="q">En Hauts-de-France, quel service de l'État pilote et anime la sécurité routière au niveau régional ?</p>
           <div class="opts">
             <button class="opt" data-ok="0"><span class="mark"></span> La DSR</button>
@@ -561,7 +562,7 @@
         </div>
 
         <div class="verrou" data-quiz="3">
-          <span class="v-tag">🔒 Question de déverrouillage</span>
+          <span class="v-tag">Question de déverrouillage</span>
           <p class="q">Qui est votre interlocuteur direct au quotidien, celui qui déclenche vos interventions et gère vos ordres de mission ?</p>
           <div class="opts">
             <button class="opt" data-ok="0"><span class="mark"></span> Le préfet de département</button>
@@ -586,14 +587,14 @@
         <div class="banque" id="banque" aria-label="Acteurs à classer"></div>
 
         <div class="zones">
-          <div class="zone" data-niv="national"><h4>National</h4><div class="drop"></div></div>
-          <div class="zone" data-niv="regional"><h4>Régional</h4><div class="drop"></div></div>
-          <div class="zone" data-niv="departemental"><h4>Départemental</h4><div class="drop"></div></div>
+          <div class="zone" data-niv="national" role="button" tabindex="0" aria-label="Placer l'acteur choisi au niveau national"><h4>National</h4><div class="drop"></div></div>
+          <div class="zone" data-niv="regional" role="button" tabindex="0" aria-label="Placer l'acteur choisi au niveau régional"><h4>Régional</h4><div class="drop"></div></div>
+          <div class="zone" data-niv="departemental" role="button" tabindex="0" aria-label="Placer l'acteur choisi au niveau départemental"><h4>Départemental</h4><div class="drop"></div></div>
         </div>
 
         <p class="tri-state" id="tri-state"></p>
 <div class="schema" id="jeu-sigles" style="margin-top:2rem;">
-  <h4>🎮 Le duel des sigles : associez chaque acteur à sa mission</h4>
+  <h4>Le duel des sigles : associez chaque acteur à sa mission</h4>
   <p style="font-size:.9rem;color:var(--gris);margin:.2rem 0 1rem;">Cliquez sur un sigle, puis sur la mission correspondante.</p>
   <div id="js-zone" style="display:grid;grid-template-columns:1fr 1fr;gap:.7rem;"></div>
   <p id="js-msg" role="status" style="font-weight:700;margin:.9rem 0 0;"></p>
@@ -686,7 +687,9 @@
     }
   }catch(e){}
   function save(){
-    try{ localStorage.setItem(STORE,JSON.stringify({unlocked:unlocked,explored:explored,quiz:quizDone})); }catch(e){}
+    try{ var ancien=JSON.parse(localStorage.getItem(STORE)||"{}")||{};
+      ancien.unlocked=unlocked; ancien.explored=explored; ancien.quiz=quizDone;
+      localStorage.setItem(STORE,JSON.stringify(ancien)); }catch(e){}
   }
 
   var etapes=document.querySelectorAll(".etape");
@@ -839,6 +842,9 @@
     selected=c; c.classList.add("selected");
   }
   document.querySelectorAll(".zone").forEach(function(z){
+    z.addEventListener("keydown",function(ev){
+      if(ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); z.click(); }
+    });
     z.addEventListener("click",function(){
       if(!selected) return;
       var bon = selected.dataset.niv===z.dataset.niv;
@@ -939,5 +945,6 @@
   maj();
 }());
 </script>
+<script src="assets/v2/socle.js" defer></script>
 </body>
 </html>

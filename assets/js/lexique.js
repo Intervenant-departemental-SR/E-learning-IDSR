@@ -118,7 +118,7 @@
     onglet.className = "lex-onglet";
     onglet.setAttribute("aria-haspopup", "dialog");
     onglet.setAttribute("aria-controls", "lex-panneau");
-    onglet.innerHTML = '<span aria-hidden="true">📖</span><span>Lexique des sigles</span>';
+    onglet.innerHTML = '<span>Lexique des sigles</span>';
 
     var fond = document.createElement("div");
     fond.className = "lex-fond";

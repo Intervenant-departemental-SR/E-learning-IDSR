@@ -45,9 +45,10 @@
   }
 
   /* ---- 2. focus sur l'étape affichée ---- */
-  var premier = true;
+  var premier = true, depart = document.querySelector(".etape.active");
   function focaliser(et){
-    if(premier){ premier = false; return; }   /* pas de vol de focus au chargement */
+    if(et === depart && premier){ premier = false; return; }   /* pas de vol de focus au chargement */
+    premier = false;
     var titre = et.querySelector("h2") || et;
     titre.setAttribute("tabindex", "-1");
     try{ titre.focus({preventScroll:true}); }catch(e){ titre.focus(); }
@@ -76,7 +77,7 @@
         note = document.createElement("p");
         note.className = "lock-note";
         note.setAttribute("role", "status");
-        note.textContent = "🔒 " + texteNote(et);
+        note.textContent = texteNote(et);
         barre.parentNode.insertBefore(note, barre);
       }
     } else if(note){

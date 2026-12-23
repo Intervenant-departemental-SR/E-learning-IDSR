@@ -67,7 +67,7 @@
       bloc = document.createElement("div");
       bloc.className = "parcours-note";
       bloc.setAttribute("role", "status");
-      bloc.style.cssText = "margin:1.6rem auto 0;max-width:540px;text-align:left;background:#FFF3CC;border:2px solid #FECF41;" +
+      bloc.style.cssText = "margin:1.6rem auto 0;max-width:540px;text-align:left;background:#fff;border:2px solid #FECF41;" +
         "border-radius:12px;padding:1.1rem 1.25rem;font-size:.94rem;color:#3a3a3a;";
       fin.appendChild(bloc);
     }

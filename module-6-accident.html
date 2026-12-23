@@ -195,6 +195,7 @@
       scroll-behavior:auto!important;}
   }
 </style>
+<link rel="stylesheet" href="assets/v2/socle.css" />
 </head>
 <body data-module="m5">
 <a class="skip" href="#contenu">Aller au contenu principal</a>
@@ -259,7 +260,7 @@
           </div>
         </div>
         <div class="verrou" data-quiz="1">
-          <span class="v-tag">🔒 Question de déverrouillage</span>
+          <span class="v-tag">Question de déverrouillage</span>
           <p class="q">Qu'appelle-t-on un « tué » dans les statistiques d'accidentalité ?</p>
           <div class="opts">
             <button class="opt" data-ok="0"><span class="mark"></span> Une personne hospitalisée plus de 24 heures</button>
@@ -269,7 +270,7 @@
           <p class="feedback"></p>
         </div>
         <div class="verrou" data-quiz="2">
-          <span class="v-tag">🔒 Question de déverrouillage</span>
+          <span class="v-tag">Question de déverrouillage</span>
           <p class="q">Qui remplit le bulletin d'analyse des accidents corporels, et pour quels accidents ?</p>
           <div class="opts">
             <button class="opt" data-ok="0"><span class="mark"></span> L'observatoire départemental, pour les accidents mortels</button>
@@ -285,6 +286,16 @@
       <section class="etape" data-etape="2" aria-labelledby="t2">
         <h2 id="t2">Pas de fatalité : les quatre éléments de l'accident</h2>
         <p class="lead">L'accident de la route n'est pas inévitable. Tout déplacement met en jeu quatre éléments : le véhicule, l'environnement, le conducteur et l'organisation. L'accident survient quand ces quatre éléments se dégradent en même temps. C'est une bonne nouvelle : agir sur un seul d'entre eux suffit souvent à éviter l'accident ou à en réduire la gravité.</p>
+        <section class="bloc-v2 sur-noir" aria-labelledby="film-t">
+          <video controls preload="none" playsinline poster="assets/v2/video/la-chaine.jpg" aria-describedby="film-d"><source src="assets/v2/video/la-chaine.mp4" type="video/mp4" /></video>
+          <div class="texte">
+            <h3 id="film-t">La chaîne</h3>
+            <p id="film-d">Vidéo sans son de 21 secondes : quatre éléments qui se dégradent en même temps. Images d'ouverture générées par intelligence artificielle.</p>
+            <details><summary>Lire la transcription</summary>
+              <p>Un livreur fatigué, à l'aube, dans son utilitaire. Texte : « Un conducteur fatigué. Une livraison à rendre avant midi. » L'utilitaire roule sous la pluie. Texte : « Une route glissante. Des pneus usés. » Quatre maillons apparaissent, reliés : conducteur, organisation, environnement, véhicule. Les pneus sont remplacés, le maillon se détache. Texte final : « Un seul maillon corrigé, et la chaîne s'ouvre. L'accident n'est pas une fatalité. »</p>
+            </details>
+          </div>
+        </section>
         <p class="hint-explore">Cliquez sur chaque carte pour en savoir plus.</p>
         <div class="org" data-explore="1">
           <div class="cartes">
@@ -295,6 +306,20 @@
             <button class="role" aria-expanded="false"><span class="sigle">La combinaison</span><span class="nom">Le principe à retenir</span><span class="plus">+</span><span class="detail"><span>Un accident n'a jamais une cause unique : il naît de la dégradation simultanée de ces quatre éléments. Un conducteur fatigué, sur une route glissante, avec des pneus usés, parce qu'il doit livrer avant midi. Corrigez un seul maillon de la chaîne, des pneus neufs, une heure de sommeil, une tournée réaliste, et l'accident n'a probablement pas lieu. C'est exactement là que l'IDSR intervient.</span></span></button>
           </div>
         </div>
+        <section class="bloc-v2 sur-noir" id="chaine-v2" aria-labelledby="chaine-t">
+          <div class="texte">
+            <h3 id="chaine-t">À vous de rompre la chaîne</h3>
+            <p>Un conducteur fatigué, sur une route glissante, avec des pneus usés, parce qu'il doit livrer avant midi. Corrigez un maillon et regardez ce qui se passe.</p>
+            <div class="chaine3d" aria-hidden="true"></div>
+            <div class="interrupteurs">
+              <button type="button" aria-pressed="false" data-degrade="Fatigué" data-corrige="Une heure de sommeil en plus"><strong>Conducteur</strong><span>Fatigué</span></button>
+              <button type="button" aria-pressed="false" data-degrade="Pneus usés" data-corrige="Pneus neufs"><strong>Véhicule</strong><span>Pneus usés</span></button>
+              <button type="button" aria-pressed="false" data-degrade="Route glissante" data-corrige="Vitesse adaptée à la chaussée"><strong>Environnement</strong><span>Route glissante</span></button>
+              <button type="button" aria-pressed="false" data-degrade="Livrer avant midi" data-corrige="Tournée réaliste"><strong>Organisation</strong><span>Livrer avant midi</span></button>
+            </div>
+            <p class="verdict-chaine" role="status"></p>
+          </div>
+        </section>
         <figure class="schema">
   <h4>Les quatre éléments en jeu dans la survenue d'un accident</h4>
   <svg viewBox="0 0 720 360" role="img" aria-labelledby="m5at m5ad">
@@ -365,7 +390,7 @@
           <p>La vitesse et l'alcool restent les deux premiers facteurs d'accident mortel, et les Hauts-de-France se situent au-dessus de la moyenne nationale sur les deux. À l'inverse, le non-port de la ceinture ou du casque n'apparaît pas ici : ce ne sont pas des causes d'accident mais des facteurs d'aggravation, qui transforment un accident en accident mortel. Les deux logiques sont utiles en animation, à condition de ne pas les confondre.</p>
         </div>
         <div class="verrou" data-quiz="1">
-          <span class="v-tag">🔒 Question de déverrouillage</span>
+          <span class="v-tag">Question de déverrouillage</span>
           <p class="q">Quels sont les quatre éléments en jeu dans la survenue d'un accident ?</p>
           <div class="opts">
             <button class="opt" data-ok="0"><span class="mark"></span> La vitesse, l'alcool, les stupéfiants et la fatigue</button>
@@ -375,7 +400,7 @@
           <p class="feedback"></p>
         </div>
         <div class="verrou" data-quiz="2">
-          <span class="v-tag">🔒 Question de déverrouillage</span>
+          <span class="v-tag">Question de déverrouillage</span>
           <p class="q">Un livreur perd le contrôle de son utilitaire sur chaussée mouillée, avec des pneus usés, alors qu'il tentait de rattraper son retard de tournée. Quel élément est le plus souvent oublié dans l'analyse ?</p>
           <div class="opts">
             <button class="opt" data-ok="0"><span class="mark"></span> Le conducteur, seul responsable de sa conduite</button>
@@ -473,7 +498,7 @@
   <p class="src">Source : support de formation Agir — SMDC Hauts-de-France (méthode INRETS).</p>
 </figure>
         <div class="verrou" data-quiz="1">
-          <span class="v-tag">🔒 Question de déverrouillage</span>
+          <span class="v-tag">Question de déverrouillage</span>
           <p class="q">Sur quoi porte principalement le champ d'intervention de l'IDSR ?</p>
           <div class="opts">
             <button class="opt" data-ok="1"><span class="mark"></span> Le comportement de l'usager</button>
@@ -490,7 +515,7 @@
         <h2 id="t4">Synthèse — vérifiez vos acquis</h2>
         <p class="lead">Répondez aux trois questions pour valider le module.</p>
         <div class="verrou" data-quiz="1">
-          <span class="v-tag">🔒 Question 1</span>
+          <span class="v-tag">Question 1</span>
           <p class="q">Quels sont les quatre éléments en jeu dans la survenue d'un accident ?</p>
           <div class="opts">
             <button class="opt" data-ok="0"><span class="mark"></span> Vitesse, alcool, téléphone, fatigue</button>
@@ -500,7 +525,7 @@
           <p class="feedback"></p>
         </div>
         <div class="verrou" data-quiz="2">
-          <span class="v-tag">🔒 Question 2</span>
+          <span class="v-tag">Question 2</span>
           <p class="q">Que signifie « pas cru » dans l'analyse des accidents ?</p>
           <div class="opts">
             <button class="opt" data-ok="0"><span class="mark"></span> Un défaut du véhicule</button>
@@ -510,7 +535,7 @@
           <p class="feedback"></p>
         </div>
         <div class="verrou" data-quiz="3">
-          <span class="v-tag">🔒 Question 3</span>
+          <span class="v-tag">Question 3</span>
           <p class="q">Quel est le premier facteur cité chez les présumés responsables d'accidents mortels en 2025 ?</p>
           <div class="opts">
             <button class="opt" data-ok="0"><span class="mark"></span> L'alcool, cité chez 21 % d'entre eux</button>
@@ -652,5 +677,6 @@
   maj();
 }());
 </script>
+<script src="assets/v2/socle.js" defer></script>
 </body>
 </html>

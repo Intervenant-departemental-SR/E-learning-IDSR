@@ -186,6 +186,7 @@
       scroll-behavior:auto!important;}
   }
 </style>
+<link rel="stylesheet" href="assets/v2/socle.css" />
 </head>
 <body data-module="m9">
 <a class="skip" href="#contenu">Aller au contenu principal</a>
@@ -337,7 +338,9 @@
     b.innerHTML = '<span class="emo" aria-hidden="true">'+v.emo+'</span><span class="nm">'+v.nom+'</span><span class="dose">'+v.det+' · '+(v.g/10).toLocaleString("fr-FR",{maximumFractionDigits:1})+' dose'+(v.g>15?'s':'')+'</span>';
     b.setAttribute("aria-label","Ajouter : "+v.nom+", "+v.det);
     b.addEventListener("click", function(){
-      var t = document.getElementById("heure").value.split(":");
+      var champ = document.getElementById("heure");
+      if(!champ.value){ champ.focus(); return; }          /* heure vidée : on la redemande au lieu de calculer NaN */
+      var t = champ.value.split(":");
       var minJour = (+t[0])*60 + (+t[1]);
       etat.conso.push({g:v.g, nom:v.nom, emo:v.emo, min:versAbsolu(minJour)});
       rendre();
@@ -635,5 +638,6 @@
   maj();
 }());
 </script>
+<script src="assets/v2/socle.js" defer></script>
 </body>
 </html>

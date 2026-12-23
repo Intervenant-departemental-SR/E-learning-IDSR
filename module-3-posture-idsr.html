@@ -272,6 +272,7 @@
       scroll-behavior:auto!important;}
   }
 </style>
+<link rel="stylesheet" href="assets/v2/socle.css" />
 </head>
 <body data-module="m12">
 <a class="skip" href="#contenu">Aller au contenu principal</a>
@@ -349,7 +350,7 @@
         </div>
 
         <div class="verrou" data-quiz="1">
-          <span class="v-tag">🔒 Question de déverrouillage</span>
+          <span class="v-tag">Question de déverrouillage</span>
           <p class="q">Qui nomme l'IDSR, et que porte-t-il en intervention ?</p>
           <div class="opts">
             <button class="opt" data-ok="0"><span class="mark"></span> Le maire — et il donne son avis de citoyen engagé</button>
@@ -390,7 +391,7 @@
         </div>
 
         <div class="verrou" data-quiz="1">
-          <span class="v-tag">🔒 Question de déverrouillage</span>
+          <span class="v-tag">Question de déverrouillage</span>
           <p class="q">Un participant vous demande votre avis personnel sur une loi. Quel pilier mobilisez-vous en premier ?</p>
           <div class="opts">
             <button class="opt" data-ok="0"><span class="mark"></span> La factualité : je donne mon avis, mais avec des chiffres</button>
@@ -659,7 +660,7 @@
       if(idx>=ordre.length){
         state.scores.tri=pts;save();majScoreLive();
         triCompteur.textContent="Jeu terminé — "+pts+" / 40 points";
-        triZone.innerHTML='<div class="tri-fb show '+(pts>=28?"ok":"ko")+'" role="status">'+
+        triZone.innerHTML='<div class="tri-fb show '+(pts>=24?"ok":"ko")+'" role="status">'+
           (pts>=32?"💪 Excellente maîtrise du « dire / s'abstenir »."
            :pts>=24?"👍 Bonne base — relisez les explications des phrases manquées."
            :"📖 Retournez à l'étape « Les 5 piliers » puis rejouez depuis la page de score.")+'</div>';
@@ -706,7 +707,7 @@
       if(idx>=SITUATIONS.length){
         state.scores.dial=pts;save();majScoreLive();
         dialCompteur.textContent="Jeu terminé — "+pts+" / 40 points";
-        dialZone.innerHTML='<div class="tri-fb show '+(pts>=28?"ok":"ko")+'" role="status">'+
+        dialZone.innerHTML='<div class="tri-fb show '+(pts>=24?"ok":"ko")+'" role="status">'+
           (pts>=32?"🎯 Vous tenez la posture même sous pression."
            :pts>=24?"👍 Solide — visez systématiquement l'écoute + les faits + le « pourquoi »."
            :"📖 Le trio gagnant : accueillir sans approuver, recentrer sur les faits, expliquer la règle.")+'</div>';
@@ -907,5 +908,6 @@
   maj();
 }());
 </script>
+<script src="assets/v2/socle.js" defer></script>
 </body>
 </html>

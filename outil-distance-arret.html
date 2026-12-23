@@ -153,7 +153,23 @@
       animation-iteration-count:1!important;transition-duration:.01ms!important;
       scroll-behavior:auto!important;}
   }
+
+  /* version 2 : scène 3D */
+  #scene3d{position:relative;height:min(64vh,540px);min-height:300px;border-radius:14px;overflow:hidden;background:#dfe5e8;}
+  #scene3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
+  #scene3d .tableau{position:absolute;left:1rem;top:1rem;background:rgba(11,11,12,.88);color:#fff;border-radius:12px;padding:.7rem 1rem;font-weight:700;font-variant-numeric:tabular-nums;max-width:calc(100% - 2rem);}
+  #scene3d .tableau b{display:block;font-size:1.7rem;line-height:1.1;color:var(--jaune);}
+  #scene3d .noir{position:absolute;inset:0;background:#000;color:#fff;display:grid;place-content:center;text-align:center;padding:1.5rem;opacity:0;visibility:hidden;transition:opacity .25s;}
+  #scene3d .noir.vu{opacity:1;visibility:visible;}
+  #scene3d .noir b{display:block;font-size:clamp(2.4rem,7vw,4.6rem);line-height:1;color:var(--jaune);margin-bottom:.6rem;}
+  .options{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin:1rem 0 0;font-weight:600;}
+  .options label{display:flex;align-items:center;gap:.5rem;}
+  .options input{width:20px;height:20px;accent-color:#000;}
+  .pari{margin:1rem 0 0;background:#f6f5f2;border-radius:12px;padding:1rem 1.2rem;}
+  .pari label{display:block;font-weight:700;}
+  .avert{font-size:.98rem;color:#3a3a3a;}
 </style>
+<link rel="stylesheet" href="assets/v2/socle.css" />
 </head>
 <body data-module="m10">
 <a class="skip" href="#contenu">Aller au contenu principal</a>
@@ -189,15 +205,15 @@
         <div class="champ">
           <span class="lbl" id="lbl-route">Chaussée</span>
           <div class="seg" role="group" aria-labelledby="lbl-route">
-            <button type="button" data-route="seche" aria-pressed="true">☀️ Sèche</button>
-            <button type="button" data-route="mouillee" aria-pressed="false">🌧 Mouillée</button>
+            <button type="button" data-route="seche" aria-pressed="true">Sèche</button>
+            <button type="button" data-route="mouillee" aria-pressed="false">Mouillée</button>
           </div>
         </div>
         <div class="champ">
           <span class="lbl" id="lbl-att">Conducteur</span>
           <div class="seg" role="group" aria-labelledby="lbl-att">
             <button type="button" data-att="1" aria-pressed="true">Attentif (1 s)</button>
-            <button type="button" data-att="2" aria-pressed="false">📱 Distrait (2 s)</button>
+            <button type="button" data-att="2" aria-pressed="false">Distrait (2 s)</button>
           </div>
         </div>
       </div>
@@ -207,6 +223,19 @@
     <section class="panneau" aria-labelledby="ts">
       <h2 id="ts">2 · La simulation</h2>
       <p class="lead">L'enfant surgit à <strong>27 m</strong> — la distance qui suffit tout juste à 50 km/h, route sèche, conducteur attentif.</p>
+      <p class="avert" id="avert" hidden>La vue passe un instant à la place du conducteur. Aucun choc n'est montré. Si cette situation vous touche, cochez « Vue de dessus seulement ».</p>
+      <div id="scene3d" hidden role="img" aria-label="Simulation en 3D : une voiture jaune roule en ville, un enfant surgit à 27 mètres. Le résultat est donné en texte sous la scène.">
+        <div class="tableau" id="tableau" aria-hidden="true"></div>
+        <div class="noir" id="noir" aria-hidden="true"></div>
+      </div>
+      <div class="options" id="options3d" hidden>
+        <label><input type="checkbox" id="opt-dessus" /> Vue de dessus seulement</label>
+        <label><input type="checkbox" id="opt-30" /> Comparer avec une voiture à 30 km/h</label>
+      </div>
+      <div class="pari" id="pari" hidden>
+        <label for="pari-m">Votre pari : la voiture s'arrêtera <span id="pari-val">20 m</span> après que le conducteur a vu l'enfant</label>
+        <input type="range" id="pari-m" min="5" max="120" step="1" value="20" />
+      </div>
       <div class="scene-box">
         <svg id="scene" viewBox="0 0 760 190" role="img" aria-label="Animation d'une voiture qui freine devant un piéton"></svg>
       </div>
@@ -293,7 +322,7 @@
   function el(n,a){ var e=document.createElementNS(NS,n); for(var k in a)e.setAttribute(k,a[k]); return e; }
 
   /* échelle : la scène couvre 0 → 80 m ; la voiture démarre à x=0 m,
-     l'obstacle est à 26 m + marge d'élan de 30 m => piéton à 56 m du départ. */
+     l'obstacle est à 27 m + marge d'élan de 30 m => piéton à 57 m du départ. */
   var ELAN = 30, PORTEE = 95;
   function X(m_){ return 20 + (m_/PORTEE)*720; }
   var voiture, ombreFrein;
@@ -341,28 +370,94 @@
     svg.appendChild(voiture);
   }
 
-  /* ---------- animation ---------- */
+  /* ---------- verdict, commun à la 3D et au dessin ---------- */
+  function metres(x){ return x.toFixed(1).replace(".",","); }
+  function annoncer(impact, ajout){
+    var verdict = document.getElementById("verdict"), etatTxt = document.getElementById("etat-anim");
+    if(impact){
+      var vi = Math.round(vImpact());
+      var chute = Math.round((ms(vi)*ms(vi))/(2*G)), etages = Math.max(1, Math.round(chute/3));
+      etatTxt.textContent = "Impact à "+vi+" km/h";
+      var reference = etat.v > 50 && etat.mu === 0.8 && etat.tr === 1
+        ? " À 50 km/h dans les mêmes conditions, la voiture se serait arrêtée à temps."
+        : " À 50 km/h sur route sèche, un conducteur attentif se serait arrêté à temps.";
+      verdict.innerHTML = "<strong>Choc à "+vi+" km/h.</strong> Pour le piéton, c'est l'équivalent d'une chute "+(chute>0?("de "+chute+" mètre"+(chute>1?"s":"")+", environ "+etages+" étage"+(etages>1?"s":"")):"brutale")+"."+reference+(ajout||"");
+      verdict.className = "verdict show rouge";
+    } else {
+      etatTxt.textContent = "Arrêté à temps";
+      verdict.innerHTML = "<strong>La voiture s'arrête "+metres(Math.max(0,OBSTACLE-dArret()))+" m avant l'enfant.</strong> À vitesse plus élevée, distrait ou sur route mouillée, relancez la simulation pour voir la différence."+(ajout||"");
+      verdict.className = "verdict show vert";
+    }
+  }
+
+  /* ---------- scène 3D (assets/v2/idsr3d.js), chargée si le navigateur le permet ---------- */
+  var vue3d = null, tableau = document.getElementById("tableau"), noir = document.getElementById("noir");
+  var pari = document.getElementById("pari-m");
+  function choix(){ return {v:etat.v, mu:etat.mu, tr:etat.tr, choc:vImpact()>0, fantome:document.getElementById("opt-30").checked}; }
+  function afficherTableau(titre, texte){ tableau.innerHTML = "<b></b><span></span>"; tableau.firstChild.textContent = titre; tableau.lastChild.textContent = texte; }
+  function repos3d(){
+    if(!vue3d) return;
+    noir.classList.remove("vu"); vue3d.regler(etat);
+    afficherTableau(etat.v+" km/h", "Placez votre pari, puis lancez");
+  }
+  var NOMS = {elan:"La voiture roule", reaction:"Le conducteur réagit, la voiture ne freine pas", freinage:"Freinage", arret:"Arrêt"};
+  function lancer3d(btn){
+    enCours = true; btn.disabled = true; document.querySelector(".reglages").inert = true; noir.classList.remove("vu");
+    document.getElementById("verdict").className = "verdict"; document.getElementById("etat-anim").textContent = "";
+    document.getElementById("scene3d").scrollIntoView({block:"center", behavior:"smooth"});
+    vue3d.lancer(choix(), function(impact){
+      var da = dArret(), p = +pari.value, ecart = Math.round(Math.abs(da-p));
+      var mot = " Votre pari : "+p+" m. "+(ecart<=2 ? "Bien vu, il fallait "+metres(da)+" m pour s'arrêter." : "Il fallait "+metres(da)+" m pour s'arrêter, soit "+ecart+" m de "+(da>p?"plus":"moins")+".");
+      if(impact){
+        noir.innerHTML = "<b>"+Math.round(vImpact())+" km/h</b><span>C'est la vitesse à laquelle la voiture atteint l'enfant.</span>";
+        noir.classList.add("vu");
+      } else afficherTableau(metres(da)+" m", "Distance d'arrêt totale");
+      annoncer(impact, mot); enCours = false; btn.disabled = false; document.querySelector(".reglages").inert = false;
+    });
+  }
+  window.addEventListener("load", function(){
+    if(!window.IDSR_V2) return;
+    IDSR_V2.charger3d().then(function(L){
+      var boite = document.getElementById("scene3d"); boite.hidden = false;
+      try{
+        vue3d = L.arret(boite, {elan:ELAN, obstacle:OBSTACLE, surPhase:function(e){
+          afficherTableau(Math.round(e.v*3.6)+" km/h", (NOMS[e.phase]||"")+(e.x>ELAN?" · "+Math.round(e.x-ELAN)+" m":""));
+        }});
+      }catch(err){ boite.hidden = true; vue3d = null; return; }
+      ["options3d","pari","avert"].forEach(function(id){ document.getElementById(id).hidden = false; });
+      document.querySelector(".scene-box").hidden = true;
+      vue3d.pari(+pari.value); repos3d();
+      pari.addEventListener("input", function(){ document.getElementById("pari-val").textContent = pari.value+" m"; vue3d.pari(+pari.value); });
+      document.getElementById("opt-dessus").addEventListener("change", function(){ vue3d.dessus(this.checked); });
+    }).catch(function(){});
+  });
+
+  /* ---------- animation du dessin, utilisée sans WebGL ---------- */
   var enCours = false;
   document.getElementById("lancer").addEventListener("click", function(){
     if(enCours) return;
+    if(vue3d){ lancer3d(this); return; }
     scene(); maj(false);
     enCours = true;
     this.disabled = true;
     var btn = this;
     var etatTxt = document.getElementById("etat-anim");
     var v0 = ms(etat.v), dr = dReaction(), a = etat.mu*G;
-    var t = 0, dt = 1/60, pos = 0, v = v0, phase = "elan";
-    etatTxt.textContent = "🚗 " + etat.v + " km/h…";
-    function step(){
-      t += dt;
+    var dernier = null, dt = 0, pos = 0, v = v0, phase = "elan";
+    var sansMouvement = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    etatTxt.textContent = "" + etat.v + " km/h…";
+    function step(maintenant){
+      /* temps réel : même durée quelle que soit la fréquence de l'écran */
+      if(!sansMouvement){ if(dernier === null) dernier = maintenant; dt = Math.min(.05, (maintenant - dernier) / 1000); dernier = maintenant; }
+      else dt = 1/60;
       if(phase==="elan"){
         pos += v*dt;
-        if(pos >= ELAN){ phase="reaction"; etatTxt.textContent="👀 Réaction… ("+etat.tr+" s)"; var tR=0;
+        if(pos >= ELAN){ phase="reaction"; etatTxt.textContent="Réaction… ("+etat.tr+" s)"; var tR=0;
           voiture._tR = 0; }
       } else if(phase==="reaction"){
         voiture._tR = (voiture._tR||0) + dt;
         pos += v*dt;
-        if(voiture._tR >= etat.tr){ phase="freinage"; etatTxt.textContent="🛑 Freinage !"; }
+        if(voiture._tR >= etat.tr){ phase="freinage"; etatTxt.textContent="Freinage !"; }
       } else if(phase==="freinage"){
         v = Math.max(0, v - a*dt);
         pos += v*dt;
@@ -372,27 +467,16 @@
       }
       if(pos >= ELAN+OBSTACLE && phase!=="stop"){ fin(true); return; }
       voiture.setAttribute("transform","translate("+X(pos)+",0)");
-      requestAnimationFrame(step);
+      if(!sansMouvement) requestAnimationFrame(step);
+      else return true;
     }
     function fin(impact){
       voiture.setAttribute("transform","translate("+X(Math.min(pos,ELAN+OBSTACLE))+",0)");
-      var verdict = document.getElementById("verdict");
-      if(impact){
-        var vi = Math.round(vImpact());
-        var chute = Math.round((ms(vi)*ms(vi))/(2*G));
-        etatTxt.textContent = "💥 Impact à "+vi+" km/h";
-        svg.appendChild(el("circle",{cx:X(ELAN+OBSTACLE),cy:120,r:16,fill:"#c0392b",opacity:.7}));
-        verdict.innerHTML = "💥 <strong>Choc à "+vi+" km/h.</strong> Pour le piéton, c'est l'équivalent d'une chute "+(chute>0?("de "+chute+" mètre"+(chute>1?"s":"")+" — environ "+Math.max(1,Math.round(chute/3))+" étage"+(chute>5?"s":"")):"brutale")+". À 50 km/h dans les mêmes conditions, la voiture se serait arrêtée à temps.";
-        verdict.className = "verdict show rouge";
-      } else {
-        var marge = (ELAN+OBSTACLE) - pos;
-        etatTxt.textContent = "✅ Arrêté à temps";
-        verdict.innerHTML = "✅ <strong>La voiture s'arrête "+marge.toFixed(1).replace(".",",")+" m avant l'enfant.</strong> À vitesse plus élevée, distrait ou sur route mouillée, relancez la simulation pour voir la différence…";
-        verdict.className = "verdict show vert";
-      }
+      if(impact) svg.appendChild(el("circle",{cx:X(ELAN+OBSTACLE),cy:120,r:16,fill:"#c0392b",opacity:.7}));
+      annoncer(impact);
       enCours = false; btn.disabled = false;
     }
-    requestAnimationFrame(step);
+    if(sansMouvement){ while(step() === true){} } else requestAnimationFrame(step);
   });
 
   /* ---------- résultats chiffrés + comparatif ---------- */
@@ -405,9 +489,9 @@
       '<div class="res"><b>'+df.toFixed(1).replace(".",",")+' m</b><span>de freinage ('+(etat.mu===0.8?"route sèche":"route mouillée")+')</span></div>' +
       '<div class="res"><b>'+da.toFixed(1).replace(".",",")+' m</b><span>distance d\'arrêt totale</span></div>' +
       (vi>0
-        ? '<div class="res rouge"><b>💥 '+Math.round(vi)+' km/h</b><span>vitesse d\'impact sur l\'enfant à 26 m</span></div>'
-        : '<div class="res vert"><b>✅ Arrêt</b><span>'+((OBSTACLE-da)>=0?(OBSTACLE-da).toFixed(1).replace(".",","):"0")+' m de marge avant l\'enfant</span></div>');
-    if(redessiner!==false){ scene(); document.getElementById("verdict").className="verdict"; document.getElementById("etat-anim").textContent=""; }
+        ? '<div class="res rouge"><b>'+Math.round(vi)+' km/h</b><span>vitesse d\'impact sur l\'enfant à 27 m</span></div>'
+        : '<div class="res vert"><b>Arrêt</b><span>'+((OBSTACLE-da)>=0?(OBSTACLE-da).toFixed(1).replace(".",","):"0")+' m de marge avant l\'enfant</span></div>');
+    if(redessiner!==false){ scene(); document.getElementById("verdict").className="verdict"; document.getElementById("etat-anim").textContent=""; repos3d(); }
     comparer();
   }
 
@@ -472,5 +556,6 @@
   maj();
 }());
 </script>
+<script src="assets/v2/socle.js" defer></script>
 </body>
 </html>
