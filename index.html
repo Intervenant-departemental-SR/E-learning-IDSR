@@ -40,19 +40,32 @@ header.site{background:#fff;border-bottom:5px solid var(--jaune);position:relati
 .accroche h1 span{color:var(--jaune);}
 .accroche p{font-size:clamp(1.08rem,1.5vw,1.25rem);max-width:52ch;margin:0 0 1.6rem;color:#f0f0f0;}
 .accroche .actions{display:flex;flex-wrap:wrap;gap:.8rem;margin:0 0 1.5rem;}
-/* étapes : un marquage au sol par module, jaune une fois validé */
-.etapes ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(.6rem,1.6vw,1.6rem);}
-.etapes a{display:block;color:#fff;text-decoration:none;padding:.9rem 0 .4rem;position:relative;}
-.etapes a::before{content:"";display:block;height:7px;border-radius:1px;background:rgba(255,255,255,.42);margin-bottom:.85rem;transform:skewX(-32deg);transition:background .24s,box-shadow .24s;}
-.etapes .num{display:block;font-weight:800;font-size:1.35rem;line-height:1.1;}
-.etapes .nom{display:block;font-weight:600;font-size:1rem;line-height:1.25;margin-top:.15rem;}
-.etapes .min{display:block;font-size:.88rem;color:#c9ced4;margin-top:.1rem;}
-.etapes a:hover::before{background:#fff;}
-.etapes a.faite::before{background:var(--jaune);}
-.etapes a.ici::before{background:linear-gradient(90deg,var(--jaune) 45%,#fff 45%);box-shadow:0 0 22px rgba(255,209,63,.55);}
-.etapes a.ici .num{color:var(--jaune);}
-@media (max-width:360px){.etapes ol{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
-@media (max-width:900px){.etapes ol{grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem .8rem;}.etapes .nom{font-size:.84rem;}.etapes .min{display:none;}}
+/* compteur : un secteur par module, jaune une fois validé ; l'aiguille montre le module à suivre */
+.accroche > .wrap{position:relative;}
+.compteur{position:absolute;right:1.25rem;bottom:0;width:460px;aspect-ratio:460/350;}
+.compteur svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
+.fond-arc,.arc{fill:none;stroke-width:10;}
+.fond-arc{stroke:rgba(255,255,255,.26);}
+.arc{stroke:var(--jaune);stroke-dasharray:var(--part,0) 2;opacity:var(--vu,0);transition:stroke-dasharray 1.2s var(--entree);}
+.graduations{stroke:rgba(255,255,255,.6);stroke-width:1.6;}
+.aiguille{fill:var(--jaune);transform-origin:230px 222px;transform:rotate(var(--angle,-107deg));transition:transform 1.5s cubic-bezier(.3,1.3,.5,1);}
+.compteur ol{list-style:none;margin:0;padding:0;}
+.compteur li{position:absolute;transform:translate(-50%,-50%);}
+.compteur a{display:grid;place-items:center;position:relative;min-width:46px;height:46px;border-radius:99px;border:2px solid transparent;color:#fff;text-decoration:none;font-weight:800;font-size:1.35rem;transition:background .24s,color .24s,border-color .24s;}
+.compteur .final{font-size:1.02rem;padding:0 .5rem;}
+.compteur a:hover{border-color:#fff;}
+.compteur .ici{border-color:var(--jaune);}
+.compteur .faite{background:var(--jaune);color:#000;}
+.compteur .faite::after{content:"";position:absolute;right:-7px;top:-7px;width:22px;height:22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.4l3.4 3.4L16 8' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");box-shadow:0 0 0 2px #0b0f15;}
+.compteur .nouvelle{animation:valide 1s .5s var(--entree) both;}
+@keyframes valide{0%{transform:scale(.6);box-shadow:0 0 0 0 rgba(255,209,63,.9);}45%{transform:scale(1.25);}100%{transform:none;box-shadow:0 0 0 26px rgba(255,209,63,0);}}
+.compteur .nom,.compteur .min{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+.compteur .cadran{position:absolute;left:18%;right:18%;top:71.5%;margin:0;text-align:center;font-size:1rem;line-height:1.3;max-width:none;}
+.cadran b{display:block;font-size:1.32rem;line-height:1.2;color:#fff;}
+.cadran span{color:#d5d9de;}
+@media (max-width:1180px){.compteur{position:relative;right:auto;margin:0 auto;width:min(100%,430px);}}
+@media (max-width:360px){.accroche{grid-template-columns:minmax(0,1fr);}.accroche h1{font-size:2.05rem;}}
+@media (max-width:480px){.compteur a{min-width:42px;height:42px;font-size:1.15rem;}.compteur .final{font-size:.9rem;padding:0 .3rem;}.compteur .cadran{font-size:.9rem;top:70.5%;}.cadran b{font-size:1.08rem;}}
 .avancement{font-weight:700;margin:.6rem 0 0!important;font-size:1.05rem!important;}
 .parcours-intro{padding:3rem 0 1rem;}
 .parcours-intro h2{font-size:clamp(1.8rem,3.6vw,3rem);line-height:1.08;margin:0 0 1rem;max-width:18ch;}
@@ -147,16 +160,19 @@ footer.site .liens{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;}footer.site .li
       <h1>Espace e-learning des <span>Intervenants Départementaux de Sécurité Routière</span></h1>
       <p>Cet espace réunit les modules à suivre <strong>en amont de la formation initiale en présentiel</strong> : vous arrivez le jour J avec la culture sécurité routière déjà acquise, et la journée se concentre sur la pratique. Il accompagne aussi la formation continue, conformément au programme de sécurité routière de l'État.</p>
       <div class="actions"><a class="btn btn-primary" id="go" href="module-1-etre-idsr.html">Commencer le module 1</a><a class="btn btn-second" href="#outils">Voir les outils d'animation</a></div>
-      <nav class="etapes" aria-label="Accès direct aux modules"><ol>
-        <li><a href="module-1-etre-idsr.html" data-m="m1"><span class="num"><span class="sr">Module </span>1</span><span class="nom">Être IDSR</span><span class="min">20 min</span></a></li>
-        <li><a href="module-2-organisation.html" data-m="m2"><span class="num"><span class="sr">Module </span>2</span><span class="nom">Organisation</span><span class="min">35 min</span></a></li>
-        <li><a href="module-3-posture-idsr.html" data-m="m12"><span class="num"><span class="sr">Module </span>3</span><span class="nom">La posture</span><span class="min">35 min</span></a></li>
-        <li><a href="module-4-enjeux-chiffres.html" data-m="m3"><span class="num"><span class="sr">Module </span>4</span><span class="nom">Les chiffres</span><span class="min">30 min</span></a></li>
-        <li><a href="module-5-politiques.html" data-m="m4"><span class="num"><span class="sr">Module </span>5</span><span class="nom">Les politiques</span><span class="min">25 min</span></a></li>
-        <li><a href="module-6-accident.html" data-m="m5"><span class="num"><span class="sr">Module </span>6</span><span class="nom">L'accident</span><span class="min">25 min</span></a></li>
-        <li><a href="module-7-apports-techniques.html" data-m="m6"><span class="num"><span class="sr">Module </span>7</span><span class="nom">La technique</span><span class="min">30 min</span></a></li>
-        <li><a class="final" href="module-final-acquis.html"><span class="num"><span class="sr">Module </span>Final</span><span class="nom">L'attestation</span><span class="min">10 min</span></a></li>
-      </ol></nav>
+      <nav class="compteur" id="compteur" aria-label="Accès direct aux modules"><svg viewBox="0 0 460 350" aria-hidden="true"><defs><linearGradient id="verre" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="#090d13" stop-opacity=".78"/><stop offset=".79" stop-color="#090d13" stop-opacity="0"/></linearGradient></defs><circle cx="230" cy="222" r="220" fill="url(#verre)"/><path class="fond-arc" d="M34.9 278.0A203 203 0 0 1 29.4 191.1"/><path class="arc" pathLength="1" d="M34.9 278.0A203 203 0 0 1 29.4 191.1"/><path class="fond-arc" d="M30.6 184.1A203 203 0 0 1 64.7 104.1"/><path class="arc" pathLength="1" d="M30.6 184.1A203 203 0 0 1 64.7 104.1"/><path class="fond-arc" d="M68.9 98.4A203 203 0 0 1 135.5 42.3"/><path class="arc" pathLength="1" d="M68.9 98.4A203 203 0 0 1 135.5 42.3"/><path class="fond-arc" d="M141.8 39.2A203 203 0 0 1 226.5 19.0"/><path class="arc" pathLength="1" d="M141.8 39.2A203 203 0 0 1 226.5 19.0"/><path class="fond-arc" d="M233.5 19.0A203 203 0 0 1 318.2 39.2"/><path class="arc" pathLength="1" d="M233.5 19.0A203 203 0 0 1 318.2 39.2"/><path class="fond-arc" d="M324.5 42.3A203 203 0 0 1 391.1 98.4"/><path class="arc" pathLength="1" d="M324.5 42.3A203 203 0 0 1 391.1 98.4"/><path class="fond-arc" d="M395.3 104.1A203 203 0 0 1 429.4 184.1"/><path class="arc" pathLength="1" d="M395.3 104.1A203 203 0 0 1 429.4 184.1"/><path class="fond-arc" d="M430.6 191.1A203 203 0 0 1 425.1 278.0"/><path class="arc" pathLength="1" d="M430.6 191.1A203 203 0 0 1 425.1 278.0"/><path class="graduations" d="M47.3 277.8L60.7 273.7M42.1 256.2L49.0 254.9M39.4 234.1L46.4 233.6M39.3 211.8L46.3 212.2M41.8 189.7L55.6 192.0M46.8 168.0L53.5 169.9M54.3 147.0L60.8 149.7M64.3 127.0L70.4 130.5M76.5 108.4L87.7 116.7M90.7 91.3L95.8 96.1M106.9 76.0L111.4 81.3M124.8 62.6L128.6 68.5M144.0 51.4L150.3 63.9M164.5 42.6L166.9 49.2M185.8 36.2L187.4 43.0M207.8 32.3L208.6 39.3M230.0 31.0L230.0 45.0M252.2 32.3L251.4 39.3M274.2 36.2L272.6 43.0M295.5 42.6L293.1 49.2M316.0 51.4L309.7 63.9M335.2 62.6L331.4 68.5M353.1 76.0L348.6 81.3M369.3 91.3L364.2 96.1M383.5 108.4L372.3 116.7M395.7 127.0L389.6 130.5M405.7 147.0L399.2 149.7M413.2 168.0L406.5 169.9M418.2 189.7L404.4 192.0M420.7 211.8L413.7 212.2M420.6 234.1L413.6 233.6M417.9 256.2L411.0 254.9M412.7 277.8L399.3 273.7"/><g class="aiguille"><path d="M222 222L230 118L238 222Z"/><circle cx="230" cy="222" r="15"/></g><circle cx="230" cy="222" r="6" fill="#0b0f15"/></svg>
+        <ol>
+        <li style="left:18.11%;top:66.08%"><a href="module-1-etre-idsr.html" data-m="m1"><span class="num"><span class="sr">Module </span>1</span><span class="nom">Être IDSR</span><span class="min">20 min</span></a></li>
+        <li style="left:20.61%;top:46.93%"><a href="module-2-organisation.html" data-m="m2"><span class="num"><span class="sr">Module </span>2</span><span class="nom">Organisation</span><span class="min">35 min</span></a></li>
+        <li style="left:29.41%;top:31.31%"><a href="module-3-posture-idsr.html" data-m="m12"><span class="num"><span class="sr">Module </span>3</span><span class="nom">La posture</span><span class="min">35 min</span></a></li>
+        <li style="left:42.61%;top:22.57%"><a href="module-4-enjeux-chiffres.html" data-m="m3"><span class="num"><span class="sr">Module </span>4</span><span class="nom">Les chiffres</span><span class="min">30 min</span></a></li>
+        <li style="left:57.39%;top:22.57%"><a href="module-5-politiques.html" data-m="m4"><span class="num"><span class="sr">Module </span>5</span><span class="nom">Les politiques</span><span class="min">25 min</span></a></li>
+        <li style="left:70.59%;top:31.31%"><a href="module-6-accident.html" data-m="m5"><span class="num"><span class="sr">Module </span>6</span><span class="nom">L'accident</span><span class="min">25 min</span></a></li>
+        <li style="left:79.39%;top:46.93%"><a href="module-7-apports-techniques.html" data-m="m6"><span class="num"><span class="sr">Module </span>7</span><span class="nom">La technique</span><span class="min">30 min</span></a></li>
+        <li style="left:81.89%;top:66.08%"><a class="final" href="module-final-acquis.html"><span class="num"><span class="sr">Module </span>Final</span><span class="nom">L'attestation</span><span class="min">10 min</span></a></li>
+      </ol>
+        <p class="cadran" aria-hidden="true"><b id="cadran-nom"></b><span id="cadran-etat"></span></p>
+        </nav>
       <p class="avancement" id="avancement"></p>
       <p class="video-ligne"><button type="button" id="pause" hidden>Mettre l'image en pause</button><span>Images générées par IA</span></p>
     </div></section>
@@ -313,7 +329,6 @@ footer.site .liens{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;}footer.site .li
     var t = etat(ID[a.dataset.carte]); a.querySelector(".etat").textContent = t;
     if(t) a.querySelector(".lien").textContent = t === "Validé" ? "Revoir le module" : "Reprendre le module";
   });
-  document.querySelectorAll(".etapes [data-m]").forEach(function(a){ if(etat(a.dataset.m) === "Validé"){ a.classList.add("faite"); a.insertAdjacentHTML("beforeend", '<span class="sr"> (validé)</span>'); } });
   var suivant = e.liste.filter(function(x){ return !x.valide; })[0], go = document.getElementById("go"), av = document.getElementById("avancement");
   var final = lire("mfinal"), fc = document.getElementById("carte-finale"), fl = document.getElementById("carte-finale-lien");
   if(final && final.fini){ fc.querySelector(".etat").textContent = "Attestation disponible"; fl.textContent = "Générer à nouveau l'attestation"; }
@@ -321,8 +336,40 @@ footer.site .liens{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;}footer.site .li
   else fc.querySelector(".etat").textContent = e.nb + " / 7 modules validés";
   if(!suivant){ go.href = P.final; go.textContent = final && final.fini ? "Retrouver mon attestation" : "Passer le module final"; }
   else if(e.nb || suivant.commence){ go.href = suivant.m.href; go.textContent = "Reprendre au module " + suivant.m.num; }
-  var ici = document.querySelector('.etapes a[href="' + (suivant ? suivant.m.href : P.final) + '"]'); if(ici) ici.classList.add("ici");
   if(e.nb) av.textContent = e.nb + (e.nb > 1 ? " modules validés" : " module validé") + " sur 7";
+
+  /* le compteur : secteurs validés, module en cours et aiguille */
+  (function(){
+    var c = document.getElementById("compteur"), liens = c.querySelectorAll("a"), arcs = c.querySelectorAll(".arc"), aiguille = c.querySelector(".aiguille");
+    var nom = document.getElementById("cadran-nom"), ligne = document.getElementById("cadran-etat"), CLE = "idsr_accueil_vus", vus = null, faits = [], nouveau = -1, ici = 7;
+    function part(i){ if(i === 7) return final && final.fini ? 1 : 0; var m = P.modules[i], s = lire(m.id); return e.liste[i].valide ? 1 : s && s.unlocked > 0 ? Math.min(.9, s.unlocked / m.etapes) : 0; }
+    function angle(i){ return -107 + (i + .5) * 26.75 + "deg"; }
+    function titre(i){ return liens[i].querySelector(".nom").textContent; }
+    function ecrire(a, b){ nom.textContent = a; ligne.textContent = b; }
+    function montrer(i){
+      var p = part(i), d = liens[i].querySelector(".min").textContent;
+      ecrire((i < 7 ? (i + 1) + ". " : "") + titre(i), p === 1 ? (i < 7 ? "Validé, à revoir librement" : "Attestation disponible") : i === 7 && !e.complet ? "S'ouvre après les 7 modules" : p ? "En cours, " + d : i === ici ? "À suivre, " + d : "À faire, " + d);
+    }
+    function repos(){ montrer(ici); }
+    try{ vus = JSON.parse(localStorage.getItem(CLE)); }catch(x){}
+    for(var i = 0; i < 8; i++){
+      var p = part(i);
+      if(p < 1 && ici === 7 && i < 7) ici = i;
+      if(p === 1){ faits.push(i); liens[i].classList.add("faite"); if(vus && vus.indexOf(i) < 0) nouveau = i; }
+      liens[i].insertAdjacentHTML("beforeend", '<span class="sr">' + (p === 1 ? ", validé" : p ? ", en cours" : "") + "</span>");
+      arcs[i].style.setProperty("--vu", p ? 1 : 0);
+    }
+    try{ localStorage.setItem(CLE, JSON.stringify(faits)); }catch(x){}
+    liens[ici].classList.add("ici");
+    if(nouveau >= 0){ liens[nouveau].classList.add("nouvelle"); ecrire(titre(nouveau), nouveau < 7 ? "Module validé !" : "Parcours terminé !"); } else repos();
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      arcs.forEach(function(a, i){ a.style.setProperty("--part", part(i)); });
+      aiguille.style.setProperty("--angle", angle(nouveau < 0 ? ici : nouveau));
+    }); });
+    if(nouveau >= 0) setTimeout(function(){ aiguille.style.setProperty("--angle", angle(ici)); repos(); }, 3600);
+    liens.forEach(function(a, i){ ["mouseenter", "focus"].forEach(function(t){ a.addEventListener(t, function(){ montrer(i); }); }); ["mouseleave", "blur"].forEach(function(t){ a.addEventListener(t, repos); }); });
+  })();
+  addEventListener("pageshow", function(ev){ if(ev.persisted) location.reload(); });
 
   /* la route : deux boucles au cadrage identique, fondues l'une dans l'autre au fil du défilement */
   var fond = document.querySelector(".fond"), route = document.querySelector(".route"), arrets = document.querySelectorAll(".arret"), pause = document.getElementById("pause");
