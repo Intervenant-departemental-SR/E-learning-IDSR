@@ -348,6 +348,13 @@
         <div class="pyramide-intro">
           <h4>Les trois niveaux de la sécurité routière</h4>
           <p class="pyr-consigne">La sécurité routière s'organise sur <strong>3 niveaux</strong> qui se complètent.</p>
+          <figure class="carte-v2" id="carte-v2" data-niv="national">
+            <div class="carte-image">
+              <video muted playsinline preload="none" poster="assets/v2/carte/relief.jpg" data-src="assets/v2/carte/relief.mp4" aria-hidden="true" tabindex="-1"></video>
+              <ul class="carte-noms" aria-hidden="true"><li style="left:42%;top:35%">Pas-de-Calais</li><li style="left:63%;top:41%">Nord</li><li style="left:43%;top:54%">Somme</li><li style="left:44%;top:77%">Oise</li><li style="left:63.5%;top:67%">Aisne</li></ul>
+            </div>
+            <figcaption><strong class="carte-legende" role="status">La France, sa métropole et ses régions</strong><span>Vue en relief calculée à partir des images aériennes et de l'altimétrie de l'IGN (Géoplateforme, Licence Ouverte). Relief accentué.</span></figcaption>
+          </figure>
           <p class="pyr-cue" id="pyrCue">👆 Cliquez sur chaque niveau pour le révéler</p>
           <div class="pyramide" id="pyramide">
             <button type="button" class="tier tier-1" data-niv="national"><b>NATIONAL</b><small>Interministériel</small></button>
@@ -946,6 +953,7 @@
   maj();
 }());
 </script>
+<script src="assets/v2/scenes.js" defer></script>
 <script src="assets/v2/socle.js" defer></script>
 </body>
 </html>

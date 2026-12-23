@@ -419,6 +419,17 @@
         <h2 id="t4">Un demi-siècle de sécurité routière</h2>
         <p class="lead">La mortalité routière a été divisée par cinq depuis le pire bilan de l'histoire du pays. Cette baisse n'a rien d'un hasard : elle suit l'installation progressive de la règle, du contrôle et de la sanction. C'est l'argument le plus solide dont dispose un IDSR face au public.</p>
 
+        <section class="bloc-v2 film-v2" id="film-v2" aria-labelledby="film4-t" data-x0="62" data-px="11.71" data-y0="268" data-py="0.014">
+          <div class="texte">
+            <h3 id="film4-t">Cinquante-cinq ans de route en vingt-six secondes</h3>
+            <p>Un point noir représente dix personnes tuées dans l'année. Lancez l'animation, ou déplacez le curseur pour vous arrêter sur une année.</p>
+            <div class="film-tete"><strong class="film-annee">1970</strong><span class="film-nombre"></span><span class="film-repere vide"></span></div>
+            <canvas aria-hidden="true"></canvas>
+            <div class="film-commandes"><button type="button" class="btn btn-primary film-lire">Lancer l'animation</button><label class="film-curseur"><span>Année</span><input type="range" min="1970" max="2025" value="1970" step="1"></label></div>
+            <p class="film-note">Animation calculée à partir de la courbe ci-dessous. Les sources et les changements de comptage sont indiqués sous la courbe.</p>
+          </div>
+        </section>
+
         <figure class="schema">
           <h4>Personnes tuées sur les routes de France métropolitaine, de 1970 à 2025</h4>
           <svg viewBox="0 0 720 300" role="img" aria-labelledby="m4g3t m4g3d">
@@ -707,6 +718,7 @@
   maj();
 }());
 </script>
+<script src="assets/v2/scenes.js" defer></script>
 <script src="assets/v2/socle.js" defer></script>
 </body>
 </html>

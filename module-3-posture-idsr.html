@@ -134,10 +134,7 @@
 
   /* --- jeu 2 : dialogues --- */
   .dialogue{margin:1.2rem 0;}
-  .bulle-public{display:flex;gap:.8rem;align-items:flex-start;margin-bottom:1rem;}
-  .bulle-public .avatar{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:var(--noir);color:var(--jaune);display:grid;place-items:center;font-size:1.4rem;}
-  .bulle-public .txt{background:var(--gris-clair);border-radius:4px 16px 16px 16px;padding:.9rem 1.1rem;font-weight:600;font-style:italic;}
-  .reponses{display:grid;gap:.6rem;margin-left:52px;}
+  .reponses{display:grid;gap:.6rem;}
   .rep{text-align:left;border:2px solid var(--bordure);border-radius:16px 4px 16px 16px;background:var(--blanc);font:inherit;padding:.85rem 1rem;cursor:pointer;transition:border-color var(--t),background var(--t);}
   .rep:hover:not(:disabled){border-color:var(--jaune-fonce);}
   .rep.best{border-color:var(--vert);background:#eafaf0;}
@@ -145,7 +142,7 @@
   .rep.mauvais{border-color:var(--rouge);background:#fdeeec;}
   .rep:disabled{cursor:default;}
   .rep .pts{float:right;font-weight:800;font-size:.85rem;margin-left:.6rem;}
-  .dial-fb{margin:.8rem 0 0 52px;font-size:.93rem;font-weight:600;display:none;padding:.8rem 1rem;border-radius:9px;background:var(--jaune-clair);}
+  .dial-fb{margin:.8rem 0 0;font-size:.93rem;font-weight:600;display:none;padding:.8rem 1rem;border-radius:9px;background:var(--jaune-clair);}
   .dial-fb.show{display:block;}
 
   /* --- jeu 3 : associations --- */
@@ -474,6 +471,7 @@
 <footer class="site"><div class="wrap">Espace e-learning des Intervenants Départementaux de Sécurité Routière — Préfecture des Hauts-de-France. <a href="index.html">Retour à l'accueil</a> <a href="mailto:mickael@destination-prevention.fr?subject=%5BREGISTRE%5D%20La%20posture%20de%20l%27IDSR%20%3A%20parler%20au%20nom%20de%20l%27%C3%89tat&amp;body=Bonjour%2C%0A%0ARemarque%20sur%20%3A%20La%20posture%20de%20l%27IDSR%20%3A%20parler%20au%20nom%20de%20l%27%C3%89tat%0A%C3%89tape%20ou%20partie%20%3A%20%0A%0ACe%20qui%20pose%20probl%C3%A8me%20%3A%20%0A%0ACe%20qu%27il%20faudrait%20%C3%A9crire%20%C3%A0%20la%20place%20%3A%20%0A%0AR%C3%A9f%C3%A9rence%20ou%20source%20%3A%20%0A%0A--%0AEnvoy%C3%A9%20depuis%20l%27espace%20e-learning%20IDSR%0A" id="lien-signaler" style="background:#FECF41;color:#000;padding:.15rem .5rem;border-radius:4px;text-decoration:none;white-space:nowrap;" title="Ouvre votre messagerie avec le module et l'étape déjà remplis">Signaler un point</a>
         <a href="mentions-legales.html">Mentions légales, confidentialité et accessibilité</a></div></footer>
 
+<script src="assets/v2/scenes.js"></script>
 <script>
 (function(){
   "use strict";
@@ -503,7 +501,7 @@
   ];
 
   var SITUATIONS = [
-    {q:"« Les radars, c'est juste une pompe à fric pour l'État ! »", avatar:"😠",
+    {q:"« Les radars, c'est juste une pompe à fric pour l'État ! »",
      reps:[
        {t:"« Je comprends que ce soit votre ressenti. Les emplacements sont choisis sur les zones d'accidents — et depuis le contrôle automatisé, la mortalité a fortement baissé. Regardons les chiffres ensemble. »", pts:8,
         fb:"Écoute, pas de polémique, recentrage factuel : posture idéale."},
@@ -512,7 +510,7 @@
        {t:"« Là-dessus je suis d'accord avec vous, il y en a certains qui sont mal placés. »", pts:0,
         fb:"Vous venez de valider la thèse contre l'État… au nom de l'État. Sortie de route complète."}
      ]},
-    {q:"« Moi, avec deux verres, je conduis même mieux : ça me détend. »", avatar:"🍷",
+    {q:"« Moi, avec deux verres, je conduis même mieux : ça me détend. »",
      reps:[
        {t:"« C'est une sensation fréquente — et c'est justement l'effet de l'alcool : il désinhibe et masque la baisse des réflexes. Dès 0,2 g/L, le temps de réaction s'allonge. Voulez-vous essayer notre simulateur ? »", pts:8,
         fb:"Sans juger la personne, vous démontez le mécanisme avec la physiologie. Et vous enchaînez sur un outil : parfait."},
@@ -521,7 +519,7 @@
        {t:"« Dire ça, c'est vraiment inconscient. »", pts:0,
         fb:"Jugement de la personne : elle n'écoutera plus rien. On qualifie les faits, jamais les gens."}
      ]},
-    {q:"« Et vous, personnellement, vous en pensez quoi de la limitation à 80 km/h ? »", avatar:"🎤",
+    {q:"« Et vous, personnellement, vous en pensez quoi de la limitation à 80 km/h ? »",
      reps:[
        {t:"« En mission, je représente l'État : mon avis personnel n'a pas sa place. Ce que je peux vous expliquer, c'est pourquoi la mesure existe : en 2025, 1 973 personnes sont mortes hors agglomération, soit 60 % de la mortalité routière, et c'est là que se concentre l'essentiel des accidents graves. »", pts:8,
         fb:"Neutralité annoncée sans détour, puis pédagogie de la règle. C'est LA réponse du module."},
@@ -530,7 +528,7 @@
        {t:"« Entre nous, je trouve qu'on est allés trop loin, mais chut. »", pts:0,
         fb:"Opinion personnelle contre une mesure publique, en mission : rupture du devoir de neutralité."}
      ]},
-    {q:"« Et vous, vous n'avez jamais dépassé la vitesse ? »", avatar:"🙋",
+    {q:"« Et vous, vous n'avez jamais dépassé la vitesse ? »",
      reps:[
        {t:"« Si, ça m'est déjà arrivé de me surprendre un peu au-dessus de la limite. Personne n'est parfait au volant, moi compris. C'est pour ça que je connais bien ce qui se joue : à 50 km/h au lieu de 30, un piéton percuté a beaucoup moins de chances de s'en sortir. »", pts:8,
         fb:"Humilité et pédagogie : un aveu bref et sincère, sans complaisance, qui ramène tout de suite à la raison d'être de la règle. Le public vous écoute parce que vous ne jouez pas au conducteur parfait."},
@@ -539,7 +537,7 @@
        {t:"« Bien sûr, comme tout le monde ! Faut pas exagérer non plus. »", pts:0,
         fb:"Banalisation de l'infraction, au nom de l'État : le message devient « même l'IDSR trouve ça normal ». L'humilité reconnaît un écart, elle ne l'excuse pas."}
      ]},
-    {q:"« Vous êtes payé combien pour venir nous répéter la propagande officielle ? »", avatar:"🤨",
+    {q:"« Vous êtes payé combien pour venir nous répéter la propagande officielle ? »",
      reps:[
        {t:"« Rien du tout : je suis bénévole, nommé par le préfet. Si je suis là, c'est par engagement — et ce que je vous présente, ce sont les données publiques de l'ONISR, que vous pouvez vérifier. »", pts:8,
         fb:"Transparence sur le statut, réaffirmation de la source des données : l'attaque se dégonfle d'elle-même."},
@@ -719,8 +717,9 @@
       dialCompteur.textContent="Situation "+(idx+1)+" / "+SITUATIONS.length+" · "+pts+" pts";
       var d=document.createElement("div");
       d.className="dialogue";
-      d.innerHTML='<div class="bulle-public"><span class="avatar" aria-hidden="true">'+s.avatar+'</span><p class="txt">'+s.q+'</p></div>'+
-                  '<div class="reponses"></div><p class="dial-fb" role="status"></p>';
+      d.innerHTML='<div class="reponses"></div><p class="dial-fb" role="status"></p>';
+      var face=window.IDSR_FACE.creer(idx,s.q);
+      d.insertBefore(face,d.firstChild);
       dialZone.innerHTML="";dialZone.appendChild(d);
       var box=d.querySelector(".reponses"), fb=d.querySelector(".dial-fb");
       var reps=s.reps.slice().sort(function(){return Math.random()-0.5;});
@@ -736,10 +735,11 @@
             el.appendChild(sp);
           });
           pts+=r.pts;
+          if(r.pts===8) window.IDSR_FACE.apaiser(face);
           fb.innerHTML="<strong>+"+r.pts+" pts.</strong> "+r.fb;
           fb.className="dial-fb show";
           var nxt=document.createElement("button");
-          nxt.type="button";nxt.className="btn btn-primary";nxt.style.margin=".9rem 0 0 52px";
+          nxt.type="button";nxt.className="btn btn-primary";nxt.style.margin=".9rem 0 0";
           nxt.textContent=(idx<SITUATIONS.length-1)?"Situation suivante →":"Voir mon résultat →";
           nxt.addEventListener("click",function(){idx++;afficher();});
           d.appendChild(nxt);nxt.focus();

@@ -10,26 +10,7 @@
   var REDUIT = matchMedia("(prefers-reduced-motion: reduce)").matches;
   function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 
-  /* ---- 3D : chargée seulement si le navigateur sait l'afficher ---- */
-  var promesse3d = null;
-  function webgl(){
-    try{ var c = document.createElement("canvas"); return !!(c.getContext("webgl2")); }catch(e){ return false; }
-  }
-  function charger3d(){
-    if(promesse3d) return promesse3d;
-    promesse3d = new Promise(function(ok, ko){
-      if(!webgl()) return ko(new Error("WebGL indisponible"));
-      var s = document.createElement("script"); s.src = ICI + "idsr3d.js";
-      s.onload = function(){
-        /* la police doit être prête avant d'être dessinée sur les textures */
-        var p = document.fonts ? document.fonts.load('800 40px "Public Sans"') : Promise.resolve();
-        p.catch(function(){}).then(function(){ ok(window.IDSR3D); });
-      };
-      s.onerror = ko; document.head.appendChild(s);
-    });
-    return promesse3d;
-  }
-  window.IDSR_V2 = {charger3d:charger3d, reduit:REDUIT};
+  window.IDSR_V2 = {reduit:REDUIT};
 
   var module = document.body.dataset.module, hero = document.querySelector(".module-hero");
 
@@ -118,24 +99,19 @@
     });
   }
 
-  /* ---- module 6 : la chaîne des quatre éléments ---- */
-  var ch = document.getElementById("chaine-v2");
-  if(ch){
-    var liste = $$("button", ch), verdict = ch.querySelector(".verdict-chaine"), scene = null;
-    charger3d().then(function(L){ scene = L.objet(ch.querySelector(".chaine3d"), "chaine", {nu:true}); majCh(); })
-      .catch(function(){ ch.querySelector(".chaine3d").remove(); });
-    var majCh = function(){
-      var ok = liste.filter(function(b){ return b.getAttribute("aria-pressed") === "true"; });
-      liste.forEach(function(b, i){
-        var o = b.getAttribute("aria-pressed") === "true";
-        b.querySelector("span").textContent = o ? b.dataset.corrige : b.dataset.degrade;
-        if(scene) scene.regler(i, o);
-      });
-      verdict.textContent = !ok.length ? "Les quatre éléments sont dégradés en même temps : la chaîne de l'accident est complète."
-        : ok.length === 1 ? "Un seul maillon corrigé (" + ok[0].querySelector("strong").textContent.toLowerCase() + ") et la chaîne est rompue : l'accident n'a probablement pas lieu."
-        : ok.length + " maillons corrigés : la chaîne est rompue, et vous avez une marge de sécurité supplémentaire.";
-    };
-    liste.forEach(function(b){ b.addEventListener("click", function(){ b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); majCh(); }); });
-    majCh();
+  /* ---- introduction lue à voix haute (voix de synthèse, à la demande) ---- */
+  var RANG = {m1:1, m2:2, m12:3, m3:4, m4:5, m5:6, m6:7, m7:8, m9v2:9}[module], intro = etapes[0] && etapes[0].querySelector(".lead");
+  if(RANG && intro){
+    var v = document.createElement("div"), son = new Audio();
+    v.className = "voix"; son.preload = "none"; son.src = ICI + "voix/module-" + RANG + ".mp3";
+    v.innerHTML = '<button type="button"><i aria-hidden="true"></i><b>Écouter l\'introduction</b></button><span class="voix-barre" aria-hidden="true"><i></i></span><small>Voix de synthèse</small>';
+    var bv = v.querySelector("button"), tv = v.querySelector("b"), jv = v.querySelector(".voix-barre i");
+    var majV = function(){ var l = !son.paused && !son.ended; v.classList.toggle("lit", l); tv.textContent = l ? "Mettre en pause" : son.currentTime > 0 && !son.ended ? "Reprendre l'écoute" : son.ended ? "Réécouter l'introduction" : "Écouter l'introduction"; };
+    bv.addEventListener("click", function(){ if(son.paused){ var p = son.play(); if(p) p.catch(function(){ tv.textContent = "Lecture impossible"; }); } else son.pause(); });
+    ["play", "pause", "ended"].forEach(function(k){ son.addEventListener(k, majV); });
+    son.addEventListener("timeupdate", function(){ jv.style.transform = "scaleX(" + (son.duration ? son.currentTime / son.duration : 0) + ")"; });
+    /* la voix se tait quand on quitte l'introduction */
+    new MutationObserver(function(){ if(!etapes[0].classList.contains("active")) son.pause(); }).observe(etapes[0], {attributes:true, attributeFilter:["class"]});
+    intro.insertAdjacentElement("afterend", v);
   }
 })();

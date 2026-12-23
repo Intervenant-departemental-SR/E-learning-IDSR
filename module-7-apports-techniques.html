@@ -249,7 +249,7 @@
       <section class="etape" data-etape="1" aria-labelledby="t1">
         <h2 id="t1">Alcool</h2>
         <p class="lead">L'alcool est le deuxième facteur d'accident mortel, cité chez un présumé responsable sur cinq. Comprendre ses effets physiologiques et le cadre légal est indispensable pour tout acteur de prévention.</p>
-        <section class="bloc-v2 sur-noir" aria-labelledby="matin-t">
+        <section class="bloc-v2" aria-labelledby="matin-t">
           <video controls preload="none" playsinline poster="assets/v2/video/lendemain-matin.jpg" aria-describedby="matin-d"><source src="assets/v2/video/lendemain-matin.mp4" type="video/mp4" /></video>
           <div class="texte">
             <h3 id="matin-t">Le lendemain matin</h3>
@@ -280,7 +280,7 @@
             <dt>Vomir, boire de l'eau, prendre un médicament</dt><dd><strong>Faux.</strong> Vomir ne retire que l'alcool encore dans l'estomac, pas celui déjà passé dans le sang. L'eau évite la déshydratation et la gueule de bois, pas l'alcoolémie. Et aucune substance en vente ne fait baisser un taux.</dd>
             <dt>Dormir quelques heures</dt><dd><strong>Insuffisant, et c'est le piège du lendemain matin.</strong> Le sommeil laisse le foie travailler, mais à 0,10 ou 0,15 g/l par heure seulement. Après une soirée à 1,2 g/l, il faut environ huit à douze heures pour revenir à zéro : quelqu'un qui se couche à 3 heures peut être encore positif en reprenant sa voiture à 8 heures.</dd>
           </dl>
-          <p style="margin:.8rem 0 0;color:#eaeaea;font-size:.92rem;"><strong>La seule réponse juste, et la seule à retenir : il n'y a que le temps.</strong> C'est aussi le message le plus facile à faire accepter, parce qu'il ne juge personne.</p>
+          <p style="margin:.8rem 0 0;font-size:.98rem;"><strong>La seule réponse juste, et la seule à retenir : il n'y a que le temps.</strong> C'est aussi le message le plus facile à faire accepter, parce qu'il ne juge personne.</p>
         </div>
         <div class="verrou" data-quiz="1">
           <span class="v-tag">Question de déverrouillage</span>
@@ -373,11 +373,30 @@
           <p><strong>La vitesse comme cause.</strong> Une vitesse excessive ou inadaptée est citée chez 29&#8239;% des présumés responsables d'accidents mortels en 2025 : c'est le premier facteur relevé, devant l'alcool. Dans ces cas, la vitesse est ce qui a provoqué l'accident.</p>
           <p><strong>La vitesse comme facteur aggravant, et c'est le point souvent oublié.</strong> Même lorsqu'elle n'est pas la cause, la vitesse aggrave <strong>tous</strong> les accidents, sans exception. Un refus de priorité, un malaise, un obstacle imprévu, une chaussée glissante : le déclencheur est ailleurs, mais c'est la vitesse au moment du choc qui détermine la violence de l'impact et donc la gravité des blessures.</p>
           <p>La raison est physique et elle se démontre : l'énergie à dissiper lors d'un choc croît avec le carré de la vitesse. Doubler la vitesse ne double pas la violence du choc, elle la multiplie par quatre. C'est pourquoi une réduction de vitesse, même modeste, réduit à la fois le nombre d'accidents et leur gravité.</p>
-          <p style="margin:.8rem 0 0;color:#eaeaea;font-size:.92rem;">À utiliser avec le simulateur de distance d'arrêt du site, qui affiche la vitesse résiduelle au point d'impact et son équivalent en hauteur de chute. C'est le moment où le public comprend.</p>
+          <p style="margin:.8rem 0 0;font-size:.98rem;">À utiliser avec le simulateur de distance d'arrêt du site, qui affiche la vitesse résiduelle au point d'impact et son équivalent en hauteur de chute. C'est le moment où le public comprend.</p>
         </div>
-        <section class="bloc-v2 sur-noir" aria-labelledby="arret-t"><div class="texte">
+        <section class="bloc-v2 hauteur-v2" id="hauteur-v2" aria-labelledby="hauteur-t">
+          <div class="tour">
+            <div class="tour-monde"><img src="assets/v2/tour/tour.jpg" width="1152" height="2048" alt="" loading="lazy"></div>
+            <span class="tour-fil" aria-hidden="true"></span>
+            <img class="tour-voiture" src="assets/v2/tour/voiture.webp" width="700" height="259" alt="">
+            <span class="tour-etiquette" aria-hidden="true"></span>
+            <span class="face-ia">Images générées par IA</span>
+          </div>
+          <div class="texte">
+            <h3 id="hauteur-t">De quelle hauteur tombe-t-on ?</h3>
+            <p>Percuter un obstacle fixe, c'est comme tomber d'un immeuble. Déplacez le curseur : la voiture monte à la hauteur de chute équivalente.</p>
+            <p class="h-resultat"><span><strong class="h-vitesse">50</strong> km/h</span><span><strong class="h-hauteur"></strong><span class="h-etages"></span></span></p>
+            <label class="h-curseur"><span>Vitesse au moment du choc</span><input type="range" min="10" max="130" step="5" value="50"></label>
+            <div class="h-rapides" role="group" aria-label="Vitesses courantes"><button type="button" data-kmh="30">30</button><button type="button" data-kmh="50">50</button><button type="button" data-kmh="80">80</button><button type="button" data-kmh="90">90</button><button type="button" data-kmh="110">110</button><button type="button" data-kmh="130">130</button></div>
+            <p class="h-idee"><strong>En causerie :</strong> demandez d'abord au public d'estimer la hauteur, puis déplacez le curseur.</p>
+            <button type="button" class="btn btn-ghost plein-ecran" hidden>Plein écran pour une causerie</button>
+            <p class="film-note">Calcul : v² ÷ 2g, avec un étage de 3 mètres.</p>
+          </div>
+        </section>
+        <section class="bloc-v2" aria-labelledby="arret-t"><div class="texte">
           <h3 id="arret-t">Vivez-le depuis la place du conducteur</h3>
-          <p>Un enfant surgit à 27 mètres. Choisissez la vitesse, la météo et l'attention du conducteur, pariez sur le point d'arrêt, puis lancez la simulation en 3D.</p>
+          <p>Un enfant surgit à 27 mètres. Choisissez la vitesse, la météo et l'attention du conducteur, pariez sur le point d'arrêt, puis lancez la simulation.</p>
           <a class="btn btn-primary" href="outil-distance-arret.html" target="_blank" rel="noopener">Ouvrir le simulateur (nouvel onglet)</a>
         </div></section>
         <p class="hint-explore">Cliquez sur chaque carte pour en savoir plus.</p>
@@ -434,7 +453,7 @@
       <section class="etape" data-etape="4" aria-labelledby="t4">
         <h2 id="t4">Équipements de protection, vigilance et téléphone</h2>
         <p class="lead">Les équipements de protection, la gestion du sommeil et l'usage du téléphone constituent trois leviers essentiels de la prévention routière.</p>
-        <section class="bloc-v2 sur-noir" aria-labelledby="cinq-t">
+        <section class="bloc-v2" aria-labelledby="cinq-t">
           <video controls preload="none" playsinline poster="assets/v2/video/cinq-secondes.jpg" aria-describedby="cinq-d"><source src="assets/v2/video/cinq-secondes.mp4" type="video/mp4" /></video>
           <div class="texte">
             <h3 id="cinq-t">Cinq secondes</h3>
@@ -648,6 +667,7 @@
   maj();
 }());
 </script>
+<script src="assets/v2/scenes.js" defer></script>
 <script src="assets/v2/socle.js" defer></script>
 </body>
 </html>

@@ -287,7 +287,7 @@
       <section class="etape" data-etape="2" aria-labelledby="t2">
         <h2 id="t2">Pas de fatalité : les quatre éléments de l'accident</h2>
         <p class="lead">L'accident de la route n'est pas inévitable. Tout déplacement met en jeu quatre éléments : le véhicule, l'environnement, le conducteur et l'organisation. L'accident survient quand ces quatre éléments se dégradent en même temps. C'est une bonne nouvelle : agir sur un seul d'entre eux suffit souvent à éviter l'accident ou à en réduire la gravité.</p>
-        <section class="bloc-v2 sur-noir" aria-labelledby="film-t">
+        <section class="bloc-v2" aria-labelledby="film-t">
           <video controls preload="none" playsinline poster="assets/v2/video/la-chaine.jpg" aria-describedby="film-d"><source src="assets/v2/video/la-chaine.mp4" type="video/mp4" /></video>
           <div class="texte">
             <h3 id="film-t">La chaîne</h3>
@@ -307,18 +307,24 @@
             <button class="role" aria-expanded="false"><span class="sigle">La combinaison</span><span class="nom">Le principe à retenir</span><span class="plus">+</span><span class="detail"><span>Un accident n'a jamais une cause unique : il naît de la dégradation simultanée de ces quatre éléments. Un conducteur fatigué, sur une route glissante, avec des pneus usés, parce qu'il doit livrer avant midi. Corrigez un seul maillon de la chaîne, des pneus neufs, une heure de sommeil, une tournée réaliste, et l'accident n'a probablement pas lieu. C'est exactement là que l'IDSR intervient.</span></span></button>
           </div>
         </div>
-        <section class="bloc-v2 sur-noir" id="chaine-v2" aria-labelledby="chaine-t">
+        <section class="bloc-v2" id="chaine-v2" aria-labelledby="chaine-t">
           <div class="texte">
             <h3 id="chaine-t">À vous de rompre la chaîne</h3>
             <p>Un conducteur fatigué, sur une route glissante, avec des pneus usés, parce qu'il doit livrer avant midi. Corrigez un maillon et regardez ce qui se passe.</p>
-            <div class="chaine3d" aria-hidden="true"></div>
-            <div class="interrupteurs">
-              <button type="button" aria-pressed="false" data-degrade="Fatigué" data-corrige="Une heure de sommeil en plus"><strong>Conducteur</strong><span>Fatigué</span></button>
-              <button type="button" aria-pressed="false" data-degrade="Pneus usés" data-corrige="Pneus neufs"><strong>Véhicule</strong><span>Pneus usés</span></button>
-              <button type="button" aria-pressed="false" data-degrade="Route glissante" data-corrige="Vitesse adaptée à la chaussée"><strong>Environnement</strong><span>Route glissante</span></button>
-              <button type="button" aria-pressed="false" data-degrade="Livrer avant midi" data-corrige="Tournée réaliste"><strong>Organisation</strong><span>Livrer avant midi</span></button>
+            <div class="maillons">
+              <button type="button" class="maillon" aria-pressed="false" data-degrade="Fatigué" data-corrige="Une heure de sommeil en plus"><span class="maillon-image"><img src="assets/v2/tournee/1.jpg" width="900" height="600" alt="" loading="lazy"><img class="corrige" src="assets/v2/tournee/1-ok.jpg" width="900" height="600" alt="" loading="lazy"></span><strong>Conducteur</strong><span class="etat">Fatigué</span></button>
+              <button type="button" class="maillon" aria-pressed="false" data-degrade="Pneus usés" data-corrige="Pneus neufs"><span class="maillon-image"><img src="assets/v2/tournee/2.jpg" width="900" height="600" alt="" loading="lazy"><img class="corrige" src="assets/v2/tournee/2-ok.jpg" width="900" height="600" alt="" loading="lazy"></span><strong>Véhicule</strong><span class="etat">Pneus usés</span></button>
+              <button type="button" class="maillon" aria-pressed="false" data-degrade="Route glissante" data-corrige="Vitesse adaptée à la chaussée"><span class="maillon-image"><img src="assets/v2/tournee/3.jpg" width="900" height="600" alt="" loading="lazy"><img class="corrige" src="assets/v2/tournee/3-ok.jpg" width="900" height="600" alt="" loading="lazy"></span><strong>Environnement</strong><span class="etat">Route glissante</span></button>
+              <button type="button" class="maillon" aria-pressed="false" data-degrade="Livrer avant midi" data-corrige="Tournée réaliste"><span class="maillon-image"><img src="assets/v2/tournee/4.jpg" width="900" height="600" alt="" loading="lazy"><img class="corrige" src="assets/v2/tournee/4-ok.jpg" width="900" height="600" alt="" loading="lazy"></span><strong>Organisation</strong><span class="etat">Livrer avant midi</span></button>
+            </div>
+            <div class="fin-tournee">
+              <img src="assets/v2/tournee/avant.jpg" width="1280" height="720" alt="Un fourgon blanc freine dans un virage sous la pluie, un véhicule arrive en face" loading="lazy">
+              <video muted playsinline preload="metadata" poster="assets/v2/tournee/arrivee.jpg" aria-hidden="true" tabindex="-1"><source src="assets/v2/tournee/arrivee.mp4" type="video/mp4"></video>
+              <p class="fin-legende"></p>
+              <button type="button" class="fin-rejouer" hidden>Revoir l'arrivée</button>
             </div>
             <p class="verdict-chaine" role="status"></p>
+            <p class="film-note">Images et vidéo générées par intelligence artificielle. Aucun choc n'est montré.</p>
           </div>
         </section>
         <figure class="schema">
@@ -678,6 +684,7 @@
   maj();
 }());
 </script>
+<script src="assets/v2/scenes.js" defer></script>
 <script src="assets/v2/socle.js" defer></script>
 </body>
 </html>
