@@ -148,7 +148,7 @@
     /* fichier entier en mémoire : le retour en arrière reste possible sur tous les hébergements */
     var pretes = false, preparer = function(){
       if(pretes) return; pretes = true; vid.preload = "auto";
-      fetch(vid.dataset.src).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){ vid.src = URL.createObjectURL(b); }).catch(function(){ vid.src = vid.dataset.src; });
+      fetch(vid.dataset.src).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){ vid.addEventListener("error", function(){ vid.src = vid.dataset.src; }, {once:true}); vid.src = URL.createObjectURL(b); }).catch(function(){ vid.src = vid.dataset.src; });
     };
     new IntersectionObserver(function(e, o){ if(e[0].isIntersecting){ o.disconnect(); preparer(); } }, {rootMargin:"600px"}).observe(carte);
     var finir = function(){ vid.pause(); carte.dataset.niv = niv; };
