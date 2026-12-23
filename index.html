@@ -23,12 +23,17 @@ header.site{background:#fff;border-bottom:5px solid var(--jaune);position:relati
 .btn-primary{background:var(--jaune);color:#000;}
 .btn-second{color:#fff;border:2px solid #fff;}.btn-second:hover{background:#fff;color:#000;}
 
-/* la route : la scène reste en fond pendant que les fiches défilent */
+/* la route : le plan filmé reste en fond pendant que les fiches défilent, de l'heure bleue au lever du jour */
 .route{position:relative;background:#08090b;color:#fff;}
-.fond{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(120% 60% at 60% 46%,#4a3a12 0,#14130f 46%,#08090b 75%);}
-.fond canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s;}
-.fond.pret canvas{opacity:1;}
-.fond::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,9,11,.82) 0,rgba(8,9,11,.35) 42%,transparent 62%);opacity:var(--voile,1);}
+.fond{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0d1218;}
+.plan{position:absolute;inset:0;}
+.plan img,.plan video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:64% 50%;}
+.plan video{opacity:0;transition:opacity .9s;}
+.plan video.pret{opacity:1;}
+.aube{opacity:var(--aube,0);}
+.fond::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,8,11,.88) 0,rgba(6,8,11,.74) 36%,rgba(6,8,11,0) 66%),linear-gradient(0deg,rgba(6,8,11,.5) 0,rgba(6,8,11,0) 30%);opacity:var(--voile,1);}
+.video-ligne{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;margin:1.3rem 0 0!important;font-size:.92rem!important;color:#d9dcdf!important;}
+.video-ligne button{font:inherit;font-weight:700;color:#fff;background:none;border:0;border-bottom:2px solid var(--jaune);padding:.35rem 0;cursor:pointer;}
 .dessus{position:relative;margin-top:-100vh;margin-top:-100svh;}
 .accroche{min-height:calc(100vh - 93px);min-height:calc(100svh - 93px);display:grid;align-content:center;padding:2rem 0 3rem;}
 .accroche h1{font-size:clamp(2.3rem,5.4vw,4.4rem);line-height:1.02;font-weight:800;letter-spacing:-.03em;margin:0 0 1.3rem;max-width:15ch;}
@@ -68,8 +73,9 @@ main section.bloc{padding:clamp(3.5rem,8vw,6.5rem) 0 0;}
 .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:1.4rem;}
 .grand{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:#f6f5f2;text-decoration:none;transition:transform .24s var(--entree),box-shadow .24s;}
 .grand:hover,.outil:hover{transform:translateY(-5px);box-shadow:0 26px 44px -26px rgba(0,0,0,.6);}
-.grand .scene{height:300px;background:#0b0b0c;position:relative;overflow:hidden;}
-.scene canvas{position:absolute;inset:0;width:100%;height:100%;}
+.grand .scene{display:block;height:300px;background:#0b0b0c;overflow:hidden;}
+.scene img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--entree);}
+.grand:hover .scene img{transform:scale(1.04);}
 .corps{display:block;padding:1.6rem;}
 .corps h3{font-size:1.55rem;line-height:1.15;margin:.6rem 0 .6rem;}
 
@@ -105,7 +111,7 @@ footer.site .liens{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;}footer.site .li
 @media (max-width:900px){
   .outil,.outil.large{grid-column:span 6;}
   .stats{grid-template-columns:1fr;padding-top:2rem;}.stats svg{height:300px;}
-  .fond::after{background:linear-gradient(180deg,rgba(8,9,11,.86) 0,rgba(8,9,11,.6) 58%,transparent 80%);}
+  .fond::after{background:linear-gradient(180deg,rgba(6,8,11,.82) 0,rgba(6,8,11,.62) 60%,rgba(6,8,11,.3) 100%);}
   .accroche{align-content:start;padding-top:1.6rem;}
   .bornes a{width:42px;}
   .arret{min-height:92vh;align-items:flex-start;}
@@ -125,7 +131,10 @@ footer.site .liens{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;}footer.site .li
 </div></header>
 <main id="contenu">
 <div class="route sur-noir">
-  <div class="fond" aria-hidden="true"></div>
+  <div class="fond" aria-hidden="true">
+    <div class="plan nuit"><img src="assets/v2/accueil/route-nuit.jpg" alt="" fetchpriority="high" /></div>
+    <div class="plan aube"><img src="assets/v2/accueil/route-aube.jpg" alt="" loading="lazy" /></div>
+  </div>
   <div class="dessus">
     <section class="accroche"><div class="wrap" style="width:100%">
       <h1>Espace e-learning des <span>Intervenants Départementaux de Sécurité Routière</span></h1>
@@ -133,6 +142,7 @@ footer.site .liens{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;}footer.site .li
       <div class="actions"><a class="btn btn-primary" id="go" href="module-1-etre-idsr.html">Commencer le module 1</a><a class="btn btn-second" href="#outils">Voir les outils d'animation</a></div>
       <nav aria-label="Accès direct aux modules"><ul class="bornes"><li><a href="module-1-etre-idsr.html" data-m="m1" title="Être IDSR : rôle et fonction"><span class="sr">Module </span>1</a></li><li><a href="module-2-organisation.html" data-m="m2" title="L'organisation de la sécurité routière"><span class="sr">Module </span>2</a></li><li><a href="module-3-posture-idsr.html" data-m="m12" title="La posture de l'IDSR : parler au nom de l'État"><span class="sr">Module </span>3</a></li><li><a href="module-4-enjeux-chiffres.html" data-m="m3" title="Enjeux et chiffres de l'accidentalité"><span class="sr">Module </span>4</a></li><li><a href="module-5-politiques.html" data-m="m4" title="Les politiques de sécurité routière"><span class="sr">Module </span>5</a></li><li><a href="module-6-accident.html" data-m="m5" title="Comprendre l'accident"><span class="sr">Module </span>6</a></li><li><a href="module-7-apports-techniques.html" data-m="m6" title="Les apports techniques"><span class="sr">Module </span>7</a></li><li><a class="final" href="module-final-acquis.html">Final</a></li></ul></nav>
       <p class="avancement" id="avancement"></p>
+      <p class="video-ligne"><button type="button" id="pause" hidden>Mettre la vidéo en pause</button><span>Images générées par IA</span></p>
     </div></section>
     <section aria-labelledby="t-parcours"><div class="wrap">
       <div class="parcours-intro">
@@ -216,12 +226,12 @@ footer.site .liens{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;}footer.site .li
   <p class="intro">Deux modules qui ne font pas partie de la journée de formation initiale, mais qui outillent l'IDSR dès ses premières actions : le matériel de sensibilisation et la communication d'une part, le risque routier professionnel d'autre part. À suivre quand vous le souhaitez, dans l'ordre qui vous convient. Environ 1 heure pour les deux.</p>
   <div class="duo">
       <a class="grand" href="module-8-valise-communication.html" data-carte="module-8-valise-communication.html">
-        <span class="scene" data-objet="valise" aria-hidden="true"></span>
+        <span class="scene"><img src="assets/v2/accueil/outils.jpg" alt="" loading="lazy" /></span>
         <span class="corps"><span class="ligne"><span class="no">Module 8</span><span class="duree"><span class="sr">Durée estimée : </span>25 min</span><span class="etat"></span></span>
         <h3>Les outils de l'IDSR &amp; communiquer</h3><span class="desc">Les outils de sensibilisation, les principes d'une communication efficace et les actualités réglementaires récentes.</span><span class="lien">Commencer le module</span></span>
       </a>
       <a class="grand" href="module-9-risque-routier-professionnel.html" data-carte="module-9-risque-routier-professionnel.html">
-        <span class="scene" data-objet="fourgon" aria-hidden="true"></span>
+        <span class="scene"><img src="assets/v2/accueil/professionnel.jpg" alt="" loading="lazy" /></span>
         <span class="corps"><span class="ligne"><span class="no">Module 9</span><span class="duree"><span class="sr">Durée estimée : </span>35 min</span><span class="etat"></span></span>
         <h3>Le risque routier professionnel</h3><span class="desc">Cinq saynètes d'entreprise de la Carsat (organiser les déplacements, préparer le véhicule, distracteurs, vitesse, alcool et drogues) qui s'arrêtent pour poser dix-sept questions vérifiées dans les textes, avec l'accidentologie, les obligations de l'employeur et les 7 engagements.</span><span class="lien">Commencer le module</span></span>
       </a>
@@ -298,27 +308,36 @@ footer.site .liens{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;}footer.site .li
   else if(e.nb || suivant.commence){ go.href = suivant.m.href; go.textContent = "Reprendre au module " + suivant.m.num; }
   if(e.nb) av.textContent = e.nb + (e.nb > 1 ? " modules validés" : " module validé") + " sur 7";
 
-  window.addEventListener("load", function(){
-    IDSR_V2.charger3d().then(function(L){
-      document.querySelectorAll("[data-objet]").forEach(function(d){ try{ L.objet(d, d.dataset.objet); }catch(x){} });
-      var fond = document.querySelector(".fond"), arrets = [].slice.call(document.querySelectorAll(".arret")), r;
-      try{ r = L.route(fond, {valides:e.liste.map(function(x){ return x.valide; })}); }catch(x){ return; }
-      fond.classList.add("pret");
-      var reperes = [], attente = false;
-      function mesurer(){
-        var y = window.scrollY; reperes = [0];
-        arrets.forEach(function(a){ var b = a.getBoundingClientRect(); reperes.push(Math.max(1, b.top + y + b.height / 2 - innerHeight / 2)); });
-      }
-      function suivre(){
-        attente = false; var y = window.scrollY, i = 0;
-        while(i < reperes.length - 1 && y > reperes[i + 1]) i++;
-        var x = i >= reperes.length - 1 ? i : i + (y - reperes[i]) / (reperes[i + 1] - reperes[i]);
-        fond.style.setProperty("--voile", Math.max(0, 1 - x * 1.6)); r.aller(x);
-      }
-      addEventListener("scroll", function(){ if(!attente){ attente = true; requestAnimationFrame(suivre); } }, {passive:true});
-      addEventListener("resize", function(){ mesurer(); suivre(); }); mesurer(); suivre();
-    }).catch(function(){});
-  });
+  /* la route : deux plans en boucle, fondus l'un dans l'autre au fil du défilement */
+  var fond = document.querySelector(".fond"), route = document.querySelector(".route"), arrets = document.querySelectorAll(".arret"), pause = document.getElementById("pause");
+  var RESEAU = navigator.connection || {}, FORMAT = matchMedia("(max-width:900px) and (orientation:portrait)").matches ? "-mobile" : "";
+  var filme = !(RESEAU.saveData || /2g/.test(RESEAU.effectiveType || "")), enPause = IDSR_V2.reduit, vus = {}, aube = 0, attente = false;
+  function video(nom){
+    if(!filme || enPause && !vus[nom]) return null;
+    if(!vus[nom]){
+      var v = document.createElement("video"); v.muted = v.loop = v.playsInline = true; v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.preload = "auto";
+      v.src = "assets/v2/accueil/route-" + nom + FORMAT + ".mp4"; v.addEventListener("playing", function(){ v.classList.add("pret"); }, {once:true});
+      fond.querySelector("." + nom).appendChild(v); vus[nom] = v;
+    }
+    return vus[nom];
+  }
+  function jouer(nom, oui){
+    var v = oui ? video(nom) : vus[nom]; if(!v) return;
+    if(oui && !enPause){ if(v.paused){ var p = v.play(); if(p) p.catch(function(){}); } } else v.pause();
+  }
+  function suivre(){
+    attente = false;
+    var h = innerHeight, vue = route.getBoundingClientRect().bottom > 0 && !document.hidden;
+    var debut = arrets[2].getBoundingClientRect().top + scrollY - h / 2, fin = arrets[6].getBoundingClientRect().top + scrollY;
+    aube = Math.max(0, Math.min(1, (scrollY - debut) / (fin - debut)));
+    fond.style.setProperty("--aube", aube); fond.style.setProperty("--voile", Math.max(.12, 1 - Math.max(0, scrollY - h) / h));
+    jouer("nuit", vue && aube < 1); jouer("aube", vue && scrollY > debut - h);
+  }
+  function demander(){ if(!attente){ attente = true; requestAnimationFrame(suivre); } }
+  pause.hidden = !filme;
+  function libelle(){ pause.textContent = enPause ? "Lancer la vidéo" : "Mettre la vidéo en pause"; }
+  pause.addEventListener("click", function(){ enPause = !enPause; libelle(); suivre(); });
+  libelle(); addEventListener("scroll", demander, {passive:true}); addEventListener("resize", demander); document.addEventListener("visibilitychange", demander); suivre();
 })();
 </script>
 <script>
