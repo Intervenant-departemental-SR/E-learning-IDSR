@@ -44,7 +44,9 @@
   .themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.9rem;}
   .theme{border:2px solid var(--bordure);border-radius:12px;background:var(--gris-clair);padding:1.1rem .9rem;text-align:center;cursor:pointer;font:inherit;transition:border-color var(--t),transform var(--t),background var(--t);}
   .theme:hover{border-color:var(--jaune);transform:translateY(-2px);background:var(--jaune-clair);}
-  .theme .pic{font-size:2rem;line-height:1;display:block;margin-bottom:.4rem;}
+  .theme .pic{display:flex;align-items:center;justify-content:center;gap:.4rem;height:120px;margin-bottom:.6rem;}
+  .theme .pic img{height:100%;width:auto;max-width:100%;object-fit:contain;mix-blend-mode:multiply;}
+  .theme .pic .pan3{height:62px;mix-blend-mode:normal;}
   .theme b{display:block;font-size:1.02rem;}
   .theme small{color:var(--gris-2);font-weight:600;}
 
@@ -208,6 +210,7 @@
 </header>
 
 <section class="module-hero">
+  <div class="hero-photo signaux" aria-hidden="true"><img src="assets/v2/photos/ciel.jpg" alt="" /><img class="pan" src="assets/panneaux/AB4.svg" alt="" /><img class="pan" src="assets/panneaux/B14.svg" alt="" /><img class="pan" src="assets/panneaux/A13b.svg" alt="" /></div>
   <div class="wrap">
     <p class="eyebrow">Outil d'animation · Grand public</p>
     <h1>Le quiz des panneaux : que dit-il, que risquez-vous ?</h1>
@@ -685,12 +688,12 @@ window.pnxFallback=function(img){
 
 /* ============================================================ MOTEUR DU QUIZ ============================================================ */
 var THEMES={
-  global:{lbl:'Quiz global',pic:'🎯',desc:'Tous les panneaux'},
-  vo:{lbl:'Voiture',pic:'🚗',desc:'Conducteurs de véhicules légers'},
-  ve:{lbl:'Vélo',pic:'🚲',desc:'Cyclistes (et trottinettes)'},
-  pl:{lbl:'Poids lourd',pic:'🚛',desc:'Transport de marchandises'},
-  re:{lbl:'Remorque · Caravane',pic:'🚙',desc:'Attelages et tractage'},
-  cc:{lbl:'Camping-car',pic:'🚐',desc:'Autocaravanes et vanlife'}
+  global:{lbl:'Quiz global',pic:'',desc:'Tous les panneaux'},
+  vo:{lbl:'Voiture',pic:'assets/v2/photos/profil-vo.jpg',desc:'Conducteurs de véhicules légers'},
+  ve:{lbl:'Vélo',pic:'assets/v2/photos/profil-ve.jpg',desc:'Cyclistes (et trottinettes)'},
+  pl:{lbl:'Poids lourd',pic:'assets/v2/photos/profil-pl.jpg',desc:'Transport de marchandises'},
+  re:{lbl:'Remorque · Caravane',pic:'assets/v2/photos/profil-re.jpg',desc:'Attelages et tractage'},
+  cc:{lbl:'Camping-car',pic:'assets/v2/photos/profil-cc.jpg',desc:'Autocaravanes et vanlife'}
 };
 var NB_Q=10;
 var CATS={danger:'Danger',prio:'Intersections et priorité',inter:'Interdiction',oblig:'Obligation',fin:'Fin de prescription',zone:'Zones',ind:'Indication',serv:'Services'};
@@ -710,7 +713,7 @@ var $=function(id){return document.getElementById(id);};
   var cont=$('themes'), html='';
   Object.keys(THEMES).forEach(function(k){
     var n=poolFor(k).length;
-    html+='<button type="button" class="theme" role="listitem" data-t="'+k+'"><span class="pic">'+THEMES[k].pic+'</span><b>'+THEMES[k].lbl+'</b><small>'+THEMES[k].desc+' · '+n+' panneaux</small></button>';
+    html+='<button type="button" class="theme" role="listitem" data-t="'+k+'"><span class="pic">'+(THEMES[k].pic?'<img src="'+THEMES[k].pic+'" alt="" width="420" height="280" />':'<img class="pan3" src="assets/panneaux/AB4.svg" alt="" /><img class="pan3" src="assets/panneaux/B14.svg" alt="" /><img class="pan3" src="assets/panneaux/A13b.svg" alt="" />')+'</span><b>'+THEMES[k].lbl+'</b><small>'+THEMES[k].desc+' · '+n+' panneaux</small></button>';
   });
   cont.innerHTML=html;
   cont.addEventListener('click',function(e){
@@ -724,7 +727,7 @@ function demarrer(theme){
   var pool=shuffle(poolFor(theme));
   etat.questions=pool.slice(0,Math.min(NB_Q,pool.length));
   $('sec-theme').hidden=true; $('sec-resultat').hidden=true; $('sec-quiz').hidden=false;
-  $('theme-tag').textContent=THEMES[theme].pic+' '+THEMES[theme].lbl;
+  $('theme-tag').textContent=THEMES[theme].lbl;
   montrerQuestion();
   if($('sec-quiz').scrollIntoView)$('sec-quiz').scrollIntoView({behavior:'smooth',block:'start'});
 }

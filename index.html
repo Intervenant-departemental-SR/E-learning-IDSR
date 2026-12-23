@@ -68,17 +68,23 @@ header.site{background:#fff;border-bottom:5px solid var(--jaune);position:relati
 @media (max-width:360px){.accroche{grid-template-columns:minmax(0,1fr);}.accroche h1{font-size:2.05rem;}}
 @media (max-width:480px){.compteur a{min-width:42px;height:42px;font-size:1.15rem;}.compteur .final{font-size:.9rem;padding:0 .3rem;}.compteur .cadran{font-size:.9rem;top:70.5%;}.cadran b{font-size:1.08rem;}}
 .avancement{font-weight:700;margin:.6rem 0 0!important;font-size:1.05rem!important;}
-.parcours-intro{padding:3rem 0 1rem;}
-.parcours-intro h2{font-size:clamp(1.8rem,3.6vw,3rem);line-height:1.08;margin:0 0 1rem;max-width:18ch;}
-.parcours-intro p{max-width:54ch;font-size:1.1rem;margin:0 0 .9rem;color:#f0f0f0;}
-.arrets{list-style:none;margin:0;padding:0 0 16vh;}
-.arret{min-height:88vh;display:flex;align-items:center;}
-.arret.droite{justify-content:flex-end;}
-.arret.centre{justify-content:center;align-items:flex-end;}
-.fiche{display:block;width:min(100%,470px);background:#fff;color:#17181a;border-radius:20px;padding:1.7rem;text-decoration:none;box-shadow:0 30px 70px -20px #000;transition:transform .24s var(--entree);}
-.fiche:hover{transform:translateY(-5px);}
-.fiche h3{font-size:clamp(1.5rem,2.4vw,1.95rem);line-height:1.12;margin:.8rem 0 .7rem;}
-.finale{width:min(100%,620px);background:var(--jaune);}
+.parcours-intro{margin:3rem 0 1.1rem;padding:clamp(1.4rem,3vw,2.4rem);background:#fff;color:#17181a;border-radius:18px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:.2rem 3rem;}
+.parcours-intro h2{font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.08;margin:0;grid-row:1/span 3;}
+.parcours-intro p{font-size:1.08rem;margin:0 0 .9rem;color:#2b2c30;}.parcours-intro p:last-child{margin:0;}
+/* les sept modules et le module final : une grille pleine, huit cases */
+.arrets{list-style:none;margin:0;padding:0 0 5rem;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem;}
+.arret{display:flex;}
+.fiche{display:flex;flex-direction:column;width:100%;background:#fff;color:#17181a;border-radius:18px;padding:0 1.15rem 1.3rem;text-decoration:none;overflow:hidden;box-shadow:0 22px 44px -24px #000;transition:transform .24s var(--entree);}
+.fiche:hover{transform:translateY(-6px);}
+.photo{display:block;margin:0 -1.15rem 1rem;aspect-ratio:3/2;overflow:hidden;background:#dfe3e6;}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--entree);}
+.fiche:hover .photo img{transform:scale(1.05);}
+.fiche h3{font-size:1.28rem;line-height:1.16;margin:.6rem 0 .5rem;}
+.fiche .desc{font-size:1rem;line-height:1.45;}
+.fiche .lien{align-self:flex-start;margin-top:auto;}
+.fiche .desc + .lien{padding-top:1.1rem;}
+.fiche .etat{margin-left:0;}
+.finale{background:var(--jaune);}
 .ligne{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .9rem;font-weight:700;}
 .duree{color:#4a4a4a;font-weight:600;}.duree:not(:empty)::before{content:"· ";}
 .finale .duree{color:#000;}
@@ -95,7 +101,7 @@ main section.bloc{padding:clamp(3.5rem,8vw,6.5rem) 0 0;}
 .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:1.4rem;}
 .grand{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:#f6f5f2;text-decoration:none;transition:transform .24s var(--entree),box-shadow .24s;}
 .grand:hover,.outil:hover{transform:translateY(-5px);box-shadow:0 26px 44px -26px rgba(0,0,0,.6);}
-.grand .scene{display:block;height:300px;background:#0b0b0c;overflow:hidden;}
+.grand .scene{display:block;height:300px;background:#dfe3e6;overflow:hidden;}
 .scene img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--entree);}
 .grand:hover .scene img{transform:scale(1.04);}
 .corps{display:block;padding:1.6rem;}
@@ -104,18 +110,16 @@ main section.bloc{padding:clamp(3.5rem,8vw,6.5rem) 0 0;}
 .outils{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.4rem;}
 .outil{grid-column:span 2;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:#f6f5f2;text-decoration:none;transition:transform .24s var(--entree),box-shadow .24s;}
 .outil.large{grid-column:span 4;}
-.vis{display:grid;place-items:center;height:210px;background:#0b0b0c;padding:1.2rem;overflow:hidden;}
-.vis svg{width:100%;height:100%;}
+.vis{display:grid;place-items:center;height:250px;background:#dfe3e6;overflow:hidden;}
+.vis .plein{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--entree);}
+a[href*="alcool"] .plein{object-position:50% 85%;}
+.outil:hover .plein{transform:scale(1.04);}
+.vis.ciel{background:#cfe4f5 url(assets/v2/photos/ciel.jpg) 50% 60%/cover;padding:1.2rem;}
+.vis.ciel img{filter:drop-shadow(0 8px 10px rgba(20,40,60,.35));}
 .pans{display:flex;gap:1rem;align-items:center;justify-content:center;height:100%;}
-.pans img{height:112px;width:auto;max-width:30%;object-fit:contain;transition:transform .42s var(--entree);}
-.pans.petits{flex-wrap:wrap;}.pans.petits img{height:72px;max-width:26%;}
-.roule{transition:transform 1.1s cubic-bezier(.3,.1,.2,1);}
-.outil:hover .roule,.outil:focus-visible .roule{transform:translateX(270px);}
-.courbe{stroke-dasharray:1;}
-.outil:hover .courbe,.outil:focus-visible .courbe{animation:trace 1.6s ease-out;}
-@keyframes trace{from{stroke-dashoffset:1;}to{stroke-dashoffset:0;}}
+.pans img{height:135px;width:auto;max-width:30%;object-fit:contain;transition:transform .42s var(--entree);}
+.pans.petits{flex-wrap:wrap;}.pans.petits img{height:88px;max-width:26%;}
 .outil:hover .pans img:nth-child(odd){transform:translateY(-8px);}.outil:hover .pans img:nth-child(even){transform:translateY(8px);}
-.fiches rect{transition:transform .42s var(--entree);}
 
 .stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:2rem;background:var(--jaune);border-radius:26px;text-decoration:none;color:#000;overflow:hidden;padding:0 clamp(1.4rem,4vw,3.5rem);}
 .stats h2{font-size:clamp(1.8rem,3.6vw,3rem);line-height:1.08;margin:0 0 1rem;}
@@ -135,12 +139,13 @@ footer.site .liens{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;}footer.site .li
   .stats{grid-template-columns:1fr;padding-top:2rem;}.stats svg{height:300px;}
   .fond::after{background:linear-gradient(180deg,rgba(6,8,11,.82) 0,rgba(6,8,11,.62) 60%,rgba(6,8,11,.3) 100%);}
   .accroche{align-content:start;padding-top:1.6rem;}
-    .arret{min-height:92vh;align-items:flex-start;}
-  .fiche{width:100%;padding:1.3rem;}
+  .parcours-intro{grid-template-columns:minmax(0,1fr);}.parcours-intro h2{margin-bottom:1rem;grid-row:auto;}
 }
+@media (max-width:1100px){.arrets{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:560px){.arrets{grid-template-columns:minmax(0,1fr);}}
 @media (max-width:640px){header.site + main .topbar .gov{display:none;}.accroche{min-height:calc(100svh - 72px);}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}}
-@media print{.fond{display:none;}.dessus{margin:0;}.arret{min-height:0;}}
+@media print{.fond{display:none;}.dessus{margin:0;}}
 </style>
 </head>
 <body>
@@ -185,64 +190,72 @@ footer.site .liens{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;}footer.site .li
         <p>Une fois les sept modules validés, le <strong>module final</strong> s'ouvre : un questionnaire des acquis de quatorze questions, deux par module, puis la génération de l'attestation de suivi du parcours.</p>
       </div>
       <ol class="arrets">
-      <li class="arret gauche">
+      <li class="arret">
         <a class="fiche" href="module-1-etre-idsr.html" data-carte="module-1-etre-idsr.html">
+          <span class="photo"><img src="assets/v2/photos/module-1.jpg" alt="" loading="lazy" width="1200" height="800" /></span>
           <span class="ligne"><span class="no">Module 1</span><span class="duree"><span class="sr">Durée estimée : </span>20 min</span><span class="etat"></span></span>
           <h3>Être IDSR : rôle et fonction</h3>
           <span class="desc">Qui est l'Intervenant Départemental de Sécurité Routière, son cadre d'intervention, ses missions, son engagement et sa formation.</span>
           <span class="lien">Commencer le module</span>
         </a>
       </li>
-      <li class="arret droite">
+      <li class="arret">
         <a class="fiche" href="module-2-organisation.html" data-carte="module-2-organisation.html">
+          <span class="photo"><img src="assets/v2/photos/module-2.jpg" alt="" loading="lazy" width="1200" height="800" /></span>
           <span class="ligne"><span class="no">Module 2</span><span class="duree"><span class="sr">Durée estimée : </span>35 min</span><span class="etat"></span></span>
           <h3>L'organisation de la sécurité routière</h3>
           <span class="desc">L'organisation interministérielle, régionale et départementale de la sécurité routière et le rôle des services de l'État.</span>
           <span class="lien">Commencer le module</span>
         </a>
       </li>
-      <li class="arret gauche">
+      <li class="arret">
         <a class="fiche" href="module-3-posture-idsr.html" data-carte="module-3-posture-idsr.html">
+          <span class="photo"><img src="assets/v2/photos/module-3.jpg" alt="" loading="lazy" width="1200" height="800" /></span>
           <span class="ligne"><span class="no">Module 3</span><span class="duree"><span class="sr">Durée estimée : </span>35 min</span><span class="etat"></span></span>
           <h3>La posture de l'IDSR : parler au nom de l'État</h3>
           <span class="desc">Nommé par arrêté préfectoral, l'IDSR porte la parole de l'État : objectivité, factualité, neutralité. Trois jeux de mise en situation et un score de posture.</span>
           <span class="lien">Commencer le module</span>
         </a>
       </li>
-      <li class="arret droite">
+      <li class="arret">
         <a class="fiche" href="module-4-enjeux-chiffres.html" data-carte="module-4-enjeux-chiffres.html">
+          <span class="photo"><img src="assets/v2/photos/module-4.jpg" alt="" loading="lazy" width="1200" height="800" /></span>
           <span class="ligne"><span class="no">Module 4</span><span class="duree"><span class="sr">Durée estimée : </span>30 min</span><span class="etat"></span></span>
           <h3>Enjeux et chiffres de l'accidentalité</h3>
           <span class="desc">Les objectifs nationaux et internationaux, les enjeux prioritaires du DGO et les chiffres clés de l'accidentalité.</span>
           <span class="lien">Commencer le module</span>
         </a>
       </li>
-      <li class="arret gauche">
+      <li class="arret">
         <a class="fiche" href="module-5-politiques.html" data-carte="module-5-politiques.html">
+          <span class="photo"><img src="assets/v2/photos/module-5.jpg" alt="" loading="lazy" width="1200" height="800" /></span>
           <span class="ligne"><span class="no">Module 5</span><span class="duree"><span class="sr">Durée estimée : </span>25 min</span><span class="etat"></span></span>
           <h3>Les politiques de sécurité routière</h3>
           <span class="desc">La politique nationale (respect de la règle, continuum éducatif) et la politique locale (DGO, PDASR, programme « agir »).</span>
           <span class="lien">Commencer le module</span>
         </a>
       </li>
-      <li class="arret droite">
+      <li class="arret">
         <a class="fiche" href="module-6-accident.html" data-carte="module-6-accident.html">
+          <span class="photo"><img src="assets/v2/photos/module-6.jpg" alt="" loading="lazy" width="1200" height="800" /></span>
           <span class="ligne"><span class="no">Module 6</span><span class="duree"><span class="sr">Durée estimée : </span>25 min</span><span class="etat"></span></span>
           <h3>Comprendre l'accident</h3>
           <span class="desc">Les définitions clés, la multifactorialité de l'accident, la tâche de conduite et les facteurs comportementaux.</span>
           <span class="lien">Commencer le module</span>
         </a>
       </li>
-      <li class="arret gauche">
+      <li class="arret">
         <a class="fiche" href="module-7-apports-techniques.html" data-carte="module-7-apports-techniques.html">
+          <span class="photo"><img src="assets/v2/photos/module-7.jpg" alt="" loading="lazy" width="1200" height="800" /></span>
           <span class="ligne"><span class="no">Module 7</span><span class="duree"><span class="sr">Durée estimée : </span>30 min</span><span class="etat"></span></span>
           <h3>Les apports techniques</h3>
           <span class="desc">Alcool, stupéfiants et médicaments, vitesse, protections, vigilance et distracteurs : les repères techniques essentiels.</span>
           <span class="lien">Commencer le module</span>
         </a>
       </li>
-      <li class="arret centre">
+      <li class="arret">
         <a class="fiche finale" href="module-final-acquis.html" id="carte-finale">
+          <span class="photo"><img src="assets/v2/photos/module-final.jpg" alt="" loading="lazy" width="1200" height="800" /></span>
           <span class="ligne"><span class="no">Module final</span><span class="duree"><span class="sr">Durée estimée : </span>10 min</span><span class="etat"></span></span>
           <h3>Questionnaire des acquis et attestation</h3>
           <span class="desc">Deux questions par module pour vérifier les acquis, puis la génération de l'attestation de suivi du parcours. S'ouvre une fois les sept modules validés.</span>
@@ -275,17 +288,17 @@ footer.site .liens{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;}footer.site .li
   <h2>Outils d'animation</h2>
   <p class="intro">Ce ne sont pas des modules à valider, mais des outils à emporter en action : des ateliers que le public manipule sous vos yeux, et deux références à consulter au besoin. Le public manipule, le message s'imprime.</p>
   <div class="outils">
-      <a class="outil large" href="outil-distance-arret.html"><span class="vis" aria-hidden="true"><svg viewBox="0 0 640 220"><path d="M0 170H640" stroke="#fff" stroke-width="3" stroke-dasharray="34 22" opacity=".5"/><rect x="70" y="182" width="250" height="16" fill="#fff"/><rect x="320" y="182" width="200" height="16" fill="#FECF41"/><g class="roule"><path d="M40 150v-28l22-6 26-28h62l34 28 28 6v28z" fill="#FECF41"/><path d="M72 114l20-20h24v20zm52-20h22l24 20h-46z" fill="#0b0b0c"/><circle cx="82" cy="152" r="16" fill="#26272a" stroke="#fff" stroke-width="4"/><circle cx="178" cy="152" r="16" fill="#26272a" stroke="#fff" stroke-width="4"/></g><g fill="#fff"><circle cx="560" cy="88" r="13"/><rect x="547" y="104" width="26" height="42" rx="11"/><rect x="549" y="138" width="9" height="32" rx="4"/><rect x="562" y="138" width="9" height="32" rx="4"/></g></svg></span>
+      <a class="outil large" href="outil-distance-arret.html"><span class="vis" aria-hidden="true"><img class="plein" src="assets/v2/photos/simulateur.jpg" alt="" loading="lazy" /></span>
         <span class="corps"><span class="ligne"><span class="no">Simulateur · Vitesse</span><span class="duree"><span class="sr">Durée estimée : </span>10 min</span></span><h3>Distance d'arrêt</h3><span class="desc">Un enfant surgit à 27 mètres : selon la vitesse, la météo et l'attention du conducteur, la voiture s'arrête… ou pas. Animation à l'appui.</span><span class="lien">Lancer le simulateur</span></span></a>
-      <a class="outil " href="outil-simulateur-alcool.html"><span class="vis" aria-hidden="true"><svg viewBox="0 0 320 200"><path d="M24 172H300M24 20V172" stroke="#fff" stroke-width="3" opacity=".5"/><path d="M24 96H300" stroke="#fff" stroke-width="3" stroke-dasharray="9 8"/><path class="courbe" pathLength="1" d="M26 170C60 160 66 52 104 44S190 90 298 164" fill="none" stroke="#FECF41" stroke-width="8" stroke-linecap="round"/></svg></span>
+      <a class="outil " href="outil-simulateur-alcool.html"><span class="vis" aria-hidden="true"><img class="plein" src="assets/v2/photos/alcool.jpg" alt="" loading="lazy" /></span>
         <span class="corps"><span class="ligne"><span class="no">Simulateur · Alcool</span><span class="duree"><span class="sr">Durée estimée : </span>10 min</span></span><h3>Simulateur d'alcoolémie</h3><span class="desc">Sexe, poids, verres et heures de consommation : la courbe d'alcoolémie s'affiche en direct, avec l'heure estimée de retour sous les seuils légaux.</span><span class="lien">Lancer le simulateur</span></span></a>
-      <a class="outil " href="outil-reflexes.html"><span class="vis" aria-hidden="true"><svg viewBox="0 0 320 200"><rect x="122" y="14" width="76" height="172" rx="20" fill="#26272a" stroke="#fff" stroke-width="4"/><circle class="f1" cx="160" cy="50" r="19" fill="#4a4b4e"/><circle class="f2" cx="160" cy="100" r="19" fill="#FECF41"/><circle class="f1" cx="160" cy="150" r="19" fill="#4a4b4e"/><path d="M226 70q22 30 0 60M250 52q38 48 0 96M94 70q-22 30 0 60M70 52q-38 48 0 96" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/></svg></span>
+      <a class="outil " href="outil-reflexes.html"><span class="vis" aria-hidden="true"><img class="plein" src="assets/v2/photos/feux-stop.jpg" alt="" loading="lazy" /></span>
         <span class="corps"><span class="ligne"><span class="no">Test · Distracteurs</span><span class="duree"><span class="sr">Durée estimée : </span>10 min</span></span><h3>Testez vos réflexes</h3><span class="desc">Mesurez votre temps de réaction réel, puis refaites le test en devant retrouver un panneau parmi six : l'effet de l'inattention au volant, démontré sur soi-même.</span><span class="lien">Lancer le test</span></span></a>
-      <a class="outil large" href="outil-quiz-panneaux.html"><span class="vis" aria-hidden="true"><span class="pans"><img src="assets/panneaux/AB4.svg" alt="" loading="lazy"/><img src="assets/panneaux/B14.svg" alt="" loading="lazy"/><img src="assets/panneaux/A13b.svg" alt="" loading="lazy"/></span></span>
+      <a class="outil large" href="outil-quiz-panneaux.html"><span class="vis ciel" aria-hidden="true"><span class="pans"><img src="assets/panneaux/AB4.svg" alt="" loading="lazy"/><img src="assets/panneaux/B14.svg" alt="" loading="lazy"/><img src="assets/panneaux/A13b.svg" alt="" loading="lazy"/></span></span>
         <span class="corps"><span class="ligne"><span class="no">Quiz · Signalisation</span><span class="duree"><span class="sr">Durée estimée : </span>15 min</span></span><h3>Quiz des panneaux</h3><span class="desc">Le public scanne un QR code et joue sur son téléphone : 63 panneaux, définitions officielles et sanctions encourues, avec des quiz par profil — vélo, voiture, poids lourd, remorque, camping-car.</span><span class="lien">Lancer le quiz</span></span></a>
-      <a class="outil large" href="outil-panneaux.html"><span class="vis" aria-hidden="true"><span class="pans petits"><img src="assets/panneaux/AB3a.svg" alt="" loading="lazy"/><img src="assets/panneaux/B1.svg" alt="" loading="lazy"/><img src="assets/panneaux/C12.svg" alt="" loading="lazy"/><img src="assets/panneaux/A14.svg" alt="" loading="lazy"/><img src="assets/panneaux/B21-1.svg" alt="" loading="lazy"/><img src="assets/panneaux/AB6.svg" alt="" loading="lazy"/></span></span>
+      <a class="outil large" href="outil-panneaux.html"><span class="vis ciel" aria-hidden="true"><span class="pans petits"><img src="assets/panneaux/AB3a.svg" alt="" loading="lazy"/><img src="assets/panneaux/B1.svg" alt="" loading="lazy"/><img src="assets/panneaux/C12.svg" alt="" loading="lazy"/><img src="assets/panneaux/A14.svg" alt="" loading="lazy"/><img src="assets/panneaux/B21-1.svg" alt="" loading="lazy"/><img src="assets/panneaux/AB6.svg" alt="" loading="lazy"/></span></span>
         <span class="corps"><span class="ligne"><span class="no">Référentiel</span><span class="duree"><span class="sr">Durée estimée : </span>libre</span></span><h3>Panneaupédia : tous les panneaux</h3><span class="desc">L'encyclopédie complète de la signalisation française, classée par thème : le visuel, la règle du code de la route et les sanctions encourues. Pour ne jamais être à court d'arguments en animation.</span><span class="lien">Consulter le référentiel</span></span></a>
-      <a class="outil " href="outil-fiches-memo.html"><span class="vis" aria-hidden="true"><svg viewBox="0 0 320 200"><g class="fiches"><rect x="96" y="26" width="116" height="156" rx="8" fill="#8b8c90" transform="rotate(-10 154 104)"/><rect x="102" y="24" width="116" height="156" rx="8" fill="#FECF41" transform="rotate(7 160 102)"/><rect x="102" y="24" width="116" height="156" rx="8" fill="#fff"/><path d="M120 52h50" stroke="#0b0b0c" stroke-width="9"/><path d="M120 80h80M120 98h80M120 116h62M120 142h80M120 158h44" stroke="#9a9a9a" stroke-width="5"/></g></svg></span>
+      <a class="outil " href="outil-fiches-memo.html"><span class="vis" aria-hidden="true"><img class="plein" src="assets/v2/photos/fiches.jpg" alt="" loading="lazy" /></span>
         <span class="corps"><span class="ligne"><span class="no">Mémo · Terrain</span><span class="duree"><span class="sr">Durée estimée : </span>libre</span></span><h3>Fiches mémo de l'IDSR</h3><span class="desc">Une page par thème, à imprimer et à emporter : équipements obligatoires, règles de circulation, sanctions, et les réponses aux objections que le public vous opposera vraiment.</span><span class="lien">Consulter les fiches</span></span></a>
   </div>
 </div></section>
@@ -373,7 +386,7 @@ footer.site .liens{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;}footer.site .li
   addEventListener("pageshow", function(ev){ if(ev.persisted) location.reload(); });
 
   /* la route : deux boucles au cadrage identique, fondues l'une dans l'autre au fil du défilement */
-  var fond = document.querySelector(".fond"), route = document.querySelector(".route"), arrets = document.querySelectorAll(".arret"), pause = document.getElementById("pause");
+  var fond = document.querySelector(".fond"), route = document.querySelector(".route"), grille = document.querySelector(".arrets"), pause = document.getElementById("pause");
   var RESEAU = navigator.connection || {}, FORMAT = matchMedia("(max-width:900px) and (orientation:portrait)").matches ? "-mobile" : "";
   var filme = !(RESEAU.saveData || /2g/.test(RESEAU.effectiveType || "")), enPause = IDSR_V2.reduit, vus = {}, aube = 0, attente = false;
   function video(nom){
@@ -392,7 +405,7 @@ footer.site .liens{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;}footer.site .li
   function suivre(){
     attente = false;
     var h = innerHeight, vue = route.getBoundingClientRect().bottom > 0 && !document.hidden;
-    var debut = arrets[2].getBoundingClientRect().top + scrollY - h / 2, fin = arrets[6].getBoundingClientRect().top + scrollY;
+    var g = grille.getBoundingClientRect(), debut = g.top + scrollY - h * .95, fin = Math.max(debut + h * .6, g.top + scrollY + Math.min(0, g.height - h) );
     aube = Math.max(0, Math.min(1, (scrollY - debut) / (fin - debut)));
     fond.style.setProperty("--aube", aube); fond.style.setProperty("--voile", Math.max(.12, 1 - Math.max(0, scrollY - h) / h));
     jouer("nuit", vue && aube < 1); jouer("aube", vue && scrollY > debut - h);

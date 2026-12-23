@@ -31,16 +31,7 @@
   }
   window.IDSR_V2 = {charger3d:charger3d, reduit:REDUIT};
 
-  /* ---- objet 3D de l'ouverture ---- */
-  var OBJETS = {m1:"badge", m2:"pyramide", m12:"sceau", m3:"cible", m4:"carrefour", m5:"chaine", m6:"voiture", m7:"valise", m9v2:"fourgon", mfinal:"diplome"};
   var module = document.body.dataset.module, hero = document.querySelector(".module-hero");
-  if(hero && OBJETS[module]){
-    charger3d().then(function(L){
-      var d = document.createElement("div"); d.className = "objet3d"; d.setAttribute("aria-hidden", "true");
-      hero.classList.add("avec-objet"); hero.querySelector(".wrap").appendChild(d);
-      try{ L.objet(d, OBJETS[module]); }catch(e){ d.remove(); hero.classList.remove("avec-objet"); }
-    }).catch(function(){});
-  }
 
   /* ---- modules à étapes ---- */
   var etapes = $$(".etape");

@@ -49,11 +49,11 @@
   input[type=time]{font:inherit;font-weight:700;padding:.45rem .6rem;border:2px solid var(--bordure);border-radius:9px;background:var(--blanc);}
 
   /* verres */
-  .verres{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:.8rem;margin-top:.4rem;}
+  .verres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(30%,150px),1fr));gap:.8rem;margin-top:.4rem;}
   .verre{border:2px solid var(--bordure);border-radius:12px;background:var(--blanc);padding:.9rem .5rem .8rem;text-align:center;cursor:pointer;font:inherit;transition:transform var(--t),border-color var(--t),box-shadow var(--t);}
   .verre:hover{transform:translateY(-3px);border-color:var(--jaune-fonce);box-shadow:var(--ombre);}
   .verre:active{transform:scale(.95);}
-  .verre .emo{font-size:2rem;display:block;line-height:1.2;}
+  .verre .photo-verre{width:100%;max-width:120px;height:auto;aspect-ratio:1;display:block;margin:0 auto .2rem;mix-blend-mode:multiply;}
   .verre .nm{font-weight:700;font-size:.86rem;display:block;margin:.3rem 0 .1rem;}
   .verre .dose{font-size:.75rem;color:var(--gris-2);display:block;}
   .heure-conso{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-bottom:1rem;background:var(--jaune-clair);padding:.7rem .9rem;border-radius:10px;}
@@ -61,11 +61,12 @@
 
   /* liste consommations */
   .conso-liste{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem;min-height:2.4rem;}
-  .chip{display:inline-flex;align-items:center;gap:.5rem;background:var(--noir);color:var(--blanc);border-radius:999px;padding:.35rem .5rem .35rem .8rem;font-size:.9rem;animation:pop .25s ease;}
+  .chip img{border-radius:50%;}
+  .chip{display:inline-flex;align-items:center;gap:.5rem;background:#fff;color:#17181a;border:2px solid #17181a;border-radius:999px;padding:.35rem .5rem .35rem .8rem;font-size:.9rem;animation:pop .25s ease;}
   @keyframes pop{from{transform:scale(.6);opacity:0;}to{transform:scale(1);opacity:1;}}
-  .chip .h{color:var(--jaune);font-weight:700;}
+  .chip .h{color:#4a4a4a;font-weight:700;}
   .chip button{border:none;background:var(--jaune);color:var(--noir);border-radius:50%;width:22px;height:22px;font-weight:800;cursor:pointer;line-height:1;font-size:.85rem;}
-  .chip button:hover{background:var(--blanc);}
+  .chip button:hover{background:#000;color:var(--jaune);}
   .conso-vide{color:var(--gris-2);font-size:.92rem;font-style:italic;}
   .total-doses{margin-top:.7rem;font-size:.95rem;}
   .total-doses b{font-size:1.15rem;}
@@ -200,6 +201,7 @@
 </header>
 
 <section class="module-hero">
+  <div class="hero-photo" aria-hidden="true"><img src="assets/v2/photos/alcool.jpg" alt="" /></div>
   <div class="wrap">
     <p class="eyebrow">Outil d'animation · Grand public</p>
     <h1>Simulateur d'alcoolémie : combien de temps avant de reprendre le volant ?</h1>
@@ -297,22 +299,22 @@
 
   /* ---------- catalogue des verres (grammes d'alcool pur) ---------- */
   var CATALOGUE = [
-    {id:"demi",   emo:"🍺", nom:"Demi de bière",      det:"25 cl · 5°",    g:10},
-    {id:"pinte",  emo:"🍻", nom:"Pinte de bière",     det:"50 cl · 5°",    g:20},
-    {id:"forte",  emo:"🍺", nom:"Bière forte",        det:"50 cl · 8,6°",  g:34},
-    {id:"vin",    emo:"🍷", nom:"Verre de vin",       det:"12 cl · 12°",   g:11.5},
-    {id:"champ",  emo:"🥂", nom:"Coupe de champagne", det:"10 cl · 12°",   g:9.5},
-    {id:"pastis", emo:"🥃", nom:"Pastis / apéritif",  det:"2,5 cl · 45°",  g:9},
-    {id:"whisky", emo:"🥃", nom:"Whisky",             det:"4 cl · 40°",    g:12.8},
-    {id:"shot",   emo:"🍸", nom:"Shooter",            det:"3 cl · 40°",    g:9.6},
-    {id:"cocktail",emo:"🍹",nom:"Cocktail",           det:"± 2 doses",     g:20}
+    {id:"demi", nom:"Demi de bière",      det:"25 cl · 5°",    g:10},
+    {id:"pinte", nom:"Pinte de bière",     det:"50 cl · 5°",    g:20},
+    {id:"forte", nom:"Bière forte",        det:"50 cl · 8,6°",  g:34},
+    {id:"vin", nom:"Verre de vin",       det:"12 cl · 12°",   g:11.5},
+    {id:"champ", nom:"Coupe de champagne", det:"10 cl · 12°",   g:9.5},
+    {id:"pastis", nom:"Pastis / apéritif",  det:"2,5 cl · 45°",  g:9},
+    {id:"whisky", nom:"Whisky",             det:"4 cl · 40°",    g:12.8},
+    {id:"shot", nom:"Shooter",            det:"3 cl · 40°",    g:9.6},
+    {id:"cocktail", nom:"Cocktail",           det:"± 2 doses",     g:20}
   ];
 
   var etat = {
     sexe:"h",        /* h -> r=0.68 ; f -> r=0.55 */
     poids:75,
     repas:false,     /* à jeun: pic à ~30 min ; repas: ~60 min */
-    conso:[]         /* {g, nom, emo, min} min = minutes absolues (peut être négatif = veille) */
+    conso:[]         /* {g, nom, id, min} min = minutes absolues (peut être négatif = veille) */
   };
 
   /* ---------- helpers temps ---------- */
@@ -335,14 +337,14 @@
   CATALOGUE.forEach(function(v){
     var b = document.createElement("button");
     b.type = "button"; b.className = "verre";
-    b.innerHTML = '<span class="emo" aria-hidden="true">'+v.emo+'</span><span class="nm">'+v.nom+'</span><span class="dose">'+v.det+' · '+(v.g/10).toLocaleString("fr-FR",{maximumFractionDigits:1})+' dose'+(v.g>15?'s':'')+'</span>';
+    b.innerHTML = '<img class="photo-verre" src="assets/v2/photos/verre-'+v.id+'.jpg" alt="" width="256" height="256" /><span class="nm">'+v.nom+'</span><span class="dose">'+v.det+' · '+(v.g/10).toLocaleString("fr-FR",{maximumFractionDigits:1})+' dose'+(v.g>15?'s':'')+'</span>';
     b.setAttribute("aria-label","Ajouter : "+v.nom+", "+v.det);
     b.addEventListener("click", function(){
       var champ = document.getElementById("heure");
       if(!champ.value){ champ.focus(); return; }          /* heure vidée : on la redemande au lieu de calculer NaN */
       var t = champ.value.split(":");
       var minJour = (+t[0])*60 + (+t[1]);
-      etat.conso.push({g:v.g, nom:v.nom, emo:v.emo, min:versAbsolu(minJour)});
+      etat.conso.push({g:v.g, nom:v.nom, id:v.id, min:versAbsolu(minJour)});
       rendre();
     });
     elVerres.appendChild(b);
@@ -441,7 +443,7 @@
         .forEach(function(c){
           var chip = document.createElement("span");
           chip.className = "chip";
-          chip.innerHTML = c.emo+" "+c.nom+' <span class="h">'+fmt(c.min)+'</span>';
+          chip.innerHTML = '<img src="assets/v2/photos/verre-'+c.id+'.jpg" alt="" width="34" height="34" />'+c.nom+' <span class="h">'+fmt(c.min)+'</span>';
           var del = document.createElement("button");
           del.textContent = "×";
           del.setAttribute("aria-label","Retirer "+c.nom+" de "+fmt(c.min));
@@ -589,8 +591,7 @@
     /* verres sur l'axe */
     etat.conso.forEach(function(c){
       if(c.min < tMin || c.min > tMax) return;
-      var g = el("text",{x:X(c.min),y:m.t+ih-6,"text-anchor":"middle","font-size":16});
-      g.textContent = c.emo;
+      var g = el("image",{x:X(c.min)-19,y:m.t+ih-40,width:38,height:38,href:"assets/v2/photos/verre-"+c.id+".jpg",style:"mix-blend-mode:multiply"});
       svg.appendChild(g);
     });
 
